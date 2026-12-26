@@ -1,0 +1,23 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+http://:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+
+	# 静态容器与本地推理服务分开，访问 API 时不要返回首页。
+	@api path /api /api/*
+	respond @api 404
+
+	header Cache-Control "no-cache"
+	header X-Content-Type-Options nosniff
+	@modules path *.mjs
+	header @modules Content-Type "text/javascript; charset=utf-8"
+	@jsonl path *.jsonl
+	header @jsonl Content-Type "application/x-ndjson"
+
+	file_server
+}

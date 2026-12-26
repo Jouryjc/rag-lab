@@ -1,0 +1,8 @@
+**
+!Caddyfile
+!web/
+!web/**
+web/**/.*
+web/**/*.onnx
+web/**/*.gguf
+web/**/*.safetensors
