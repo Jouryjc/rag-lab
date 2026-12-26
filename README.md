@@ -2,6 +2,10 @@
 
 **实验 01　Naive RAG**
 
+**[打开在线实验台](https://rag-lab.jouryjc0409.workers.dev/)**　·　[对照组 B](https://rag-lab.jouryjc0409.workers.dev/#lab?q=1&k=3&arm=B)　·　[补回版本名的 D 组](https://rag-lab.jouryjc0409.workers.dev/#lab?q=1&k=3&arm=D)　·　[资料不足的教育版](https://rag-lab.jouryjc0409.workers.dev/#lab?q=16&k=3&arm=D)
+
+在线版由 Cloudflare Workers 托管，无需登录。浏览器实时计算检索排名，回答来自已保存的模型实验。要用自己的问题现场推理，请参阅[本地模型指南](docs/local-model.md)。
+
 个人版的回收站保留 7 天，团队版保留 30 天。检索器把个人版的条款排在第一位，客服助手却选了第二条。点开「提示词」，看看模型能否从这三句话里认出哪个套餐属于谁。
 
 ![实验台，默认展示 B 组的错误回答与检索结果](docs/preview.png)
