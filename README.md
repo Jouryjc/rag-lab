@@ -2,6 +2,10 @@
 
 **实验 01　Naive RAG**
 
+[看视频 · 蒸馏小余用 57 秒讲清 Naive RAG](https://rag-lab.jouryjc.cn/#video)
+
+把一次问答想成开卷考试。小余会把网盘手册拆成卡片，比较问题和卡片的向量，再看看助手拿到的三张卡上漏了什么。视频配有普通话 AI 旁白、中文字幕和可点击跳转的讲稿。关闭视频后，刚才的题目和参数会保留。
+
 **[打开在线实验台](https://rag-lab.jouryjc.cn/)**　·　[对照组 B](https://rag-lab.jouryjc.cn/#lab?q=1&k=3&arm=B)　·　[补回版本名的 D 组](https://rag-lab.jouryjc.cn/#lab?q=1&k=3&arm=D)　·　[资料不足的教育版](https://rag-lab.jouryjc.cn/#lab?q=16&k=3&arm=D)
 
 在线版由 Cloudflare Workers 托管，无需登录。浏览器实时计算检索排名，回答来自已保存的模型实验。要用自己的问题现场推理，请参阅[本地模型指南](docs/local-model.md)。

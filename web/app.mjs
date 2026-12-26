@@ -1,6 +1,7 @@
 import { arm, experiment, parseData, settings } from "./experiment.mjs";
 import { icon, block, repo, steps, esc, pad } from "./ui.mjs";
 import { lab } from "./lab.mjs";
+import { openVideo } from "./video.mjs";
 import { stage, compare, library, docView, rankings, report, codePage } from "./lessons.mjs";
 
 const app = document.querySelector("#app");
@@ -44,6 +45,12 @@ function dialog(title, content) {
   modal.querySelector(".icon").focus({ preventScroll: true });
 }
 modal.addEventListener("close", () => {
+  if (modal.open) return;
+  const video = modal.querySelector("video");
+  if (video) {
+    modal.replaceChildren();
+    if (location.hash.split("?")[0] === "#video") sync();
+  }
   if (modalOpener?.isConnected) modalOpener.focus({ preventScroll: true });
 });
 modal.addEventListener("click", (e) => {
@@ -190,6 +197,7 @@ function route() {
   if (modal.open) modal.close();
   render();
   window.scrollTo(0, 0);
+  if (view === "video") openVideo(modal, dialog);
 }
 function sync() {
   if (active === "lab")
@@ -312,6 +320,14 @@ document.addEventListener("click", (e) => {
       return showStage(0);
     case "rank":
       return dialog("向量检索排名", rankings(data, row));
+    case "video":
+      // 只切换当前片段，保留实验状态；复制地址时也能直接打开视频。
+      history.replaceState(
+        null,
+        "",
+        location.hash.startsWith("#lab?") ? location.hash.replace("#lab?", "#video?") : "#video",
+      );
+      return openVideo(modal, dialog, true);
     case "guide":
       return guide();
     case "mode":

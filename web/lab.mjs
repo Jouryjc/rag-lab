@@ -134,7 +134,11 @@ export function lab(data, config, row, tab, live) {
   const title = `<div class="title"><div>
     <h1>Naive RAG <span class="lesson">实验 01</span></h1>
     <p>从文档切块到生成回答，看看版本名如何影响检索和答案。</p>
-    </div><div class="actions"><button class="btn mode" data-do="mode"><i></i>${live ? "本地推理" : "实验回放"} ${icon("down", 15)}</button>
+    </div><div class="actions">
+    <button class="btn primary watch" data-do="video" aria-haspopup="dialog">
+      ${icon("play", 15)}看视频<span>约 1 分钟</span>
+    </button>
+    <button class="btn mode" data-do="mode"><i></i>${live ? "本地推理" : "实验回放"} ${icon("down", 15)}</button>
     <button class="btn" aria-label="实验指南" data-do="guide">${icon("book")}实验指南</button></div></div>`;
   const empty = `<section class="empty">
     <img src="./art/answer.svg" alt=""><h3>${live?.busy ? "正在检索并生成回答…" : "试试自己的问题"}</h3>
