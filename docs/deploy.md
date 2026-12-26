@@ -26,7 +26,7 @@ npx wrangler@4 deploy --dry-run
 npx wrangler@4 deploy
 ```
 
-这份配置使用 Workers 的默认域名。后续再次部署同名 Worker 会更新该服务。仓库中的 GitHub Actions 只运行测试，不会触发部署。
+[原项目的在线实验台](https://rag-lab.jouryjc.cn/) 使用在 Cloudflare 账号内单独绑定的自定义域名。仓库配置只启用 Workers 默认域名，Fork 后无需访问原项目的 DNS。后续再次部署同名 Worker 会更新该服务。仓库中的 GitHub Actions 只运行测试，不会触发部署。
 
 ## 其他静态托管
 
