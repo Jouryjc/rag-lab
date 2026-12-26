@@ -2,7 +2,33 @@
 
 公开教学站只需要发布 `web/`。网页读取已经算好的 BGE 向量，逐条计算余弦相似度，再按实验条件读取对应的模型回答。公开版无需 API 密钥、GPU 或常驻推理服务。要输入新问题，参考[本地模型说明](local-model.md)。
 
-## 静态托管
+## Cloudflare Workers
+
+仓库根目录的 [wrangler.jsonc](../wrangler.jsonc) 只发布 `web/`。网站用 URL 中的 `#` 区分实验台、知识库和报告，未命中的资源保留 404。`web/_headers` 为两份实验记录指定 NDJSON 类型。公开站点使用归档回答，无需配置模型或密钥。
+
+从自己的 Fork 部署时，先确认配置中的 `name` 在你的 Cloudflare 账号下可用。若已有同名服务且需要保留它，请改用新名称。以下命令在仓库根目录执行。
+
+```sh
+npx wrangler@4 dev --local
+```
+
+用终端显示的本机地址预览。按 Ctrl+C 退出后，选择目标账号并检查将要发布的内容。
+
+```sh
+npx wrangler@4 login
+npx wrangler@4 whoami
+npx wrangler@4 deploy --dry-run
+```
+
+确认后发布，终端会显示站点地址和版本。若这个账号有多个成员身份，在本机设置 `CLOUDFLARE_ACCOUNT_ID` 选择目标。请将账号信息保留在本机。
+
+```sh
+npx wrangler@4 deploy
+```
+
+这份配置使用 Workers 的默认域名。后续再次部署同名 Worker 会更新该服务。仓库中的 GitHub Actions 只运行测试，不会触发部署。
+
+## 其他静态托管
 
 在仓库根目录执行下面的命令预览。
 

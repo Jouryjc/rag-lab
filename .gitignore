@@ -11,3 +11,7 @@ dist/
 runs/
 *.log
 python/tmp*/
+
+# Wrangler local state
+.wrangler/
+.dev.vars*
