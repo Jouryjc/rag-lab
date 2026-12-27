@@ -247,12 +247,6 @@ h1 {
 .actions {
   gap: 12px;
 }
-.watch span {
-  border-left: 1px solid #ffffff56;
-  padding-left: 9px;
-  font-size: 0.92em;
-  font-weight: 500;
-}
 .mode i {
   width: 7px;
   height: 7px;
@@ -975,93 +969,6 @@ dialog::backdrop {
 .dialog-body p:first-child {
   margin-top: 0;
 }
-dialog:has(.lesson-video) {
-  width: min(900px, calc(100vw - 24px));
-  max-height: 94dvh;
-}
-.dialog-body:has(.lesson-video) {
-  padding: 0;
-}
-.lesson-video video {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  max-height: calc(94dvh - 165px);
-  background: #102536;
-}
-.lesson-links,
-.lesson-video summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.lesson-links {
-  padding: 15px 22px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.lesson-links a {
-  white-space: nowrap;
-}
-.lesson-video details {
-  margin: 0;
-  border: none;
-  border-radius: 0;
-  border-top: 1px solid var(--line);
-  padding: 0;
-}
-.lesson-video summary,
-.lesson-video details[open] summary {
-  padding: 12px 22px;
-  margin: 0;
-  font-size: 14px;
-}
-.lesson-video summary::-webkit-details-marker {
-  display: none;
-}
-.lesson-video summary span {
-  margin-left: auto;
-  font-size: 12px;
-  font-weight: normal;
-  color: var(--muted);
-}
-.lesson-video summary::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg) translateY(-2px);
-}
-.lesson-video details[open] summary::after {
-  transform: rotate(225deg) translateY(-2px);
-}
-.lesson-lines {
-  max-height: min(230px, 31dvh);
-  overflow-y: auto;
-}
-.lesson-lines button {
-  display: flex;
-  gap: 14px;
-  text-align: left;
-  width: 100%;
-  padding: 10px 22px;
-  font-size: 14px;
-}
-.lesson-lines .cue-time {
-  color: var(--accent);
-  font: 600 13px/1.7 var(--mono);
-}
-.lesson-lines button[aria-current],
-.lesson-lines button:hover {
-  background-color: var(--mint);
-  color: var(--accent);
-}
-.lesson-lines button:focus-visible,
-.lesson-video summary:focus-visible {
-  outline-offset: -3px;
-}
 .questions h3 {
   font-size: 13px;
   color: var(--muted);
@@ -1382,29 +1289,20 @@ dialog:has(.lesson-video) {
     padding: 3px 6px;
   }
   .actions {
-    margin-top: 13px;
-  }
-  .actions .watch {
-    flex: 1 0 auto;
-    max-width: 190px;
-  }
-  .watch span {
-    padding-left: 6px;
-  }
-  .lesson-links,
-  .lesson-video summary,
-  .lesson-video details[open] summary,
-  .lesson-lines button {
-    padding: 11px 14px;
-  }
-  .lesson-links {
-    font-size: 12px;
+    position: absolute;
+    top: 1px;
+    right: 0;
   }
   .actions button {
     height: 32px;
     font-size: 12px;
     padding: 0 9px;
     gap: 6px;
+  }
+  .actions button:nth-child(2) {
+    font-size: 0;
+    gap: 0;
+    padding: 0 7px;
   }
   .title > .btn {
     position: absolute;
@@ -1673,12 +1571,7 @@ dialog:has(.lesson-video) {
     font-size: 10px;
   }
   .title .actions {
-    gap: 5px;
-  }
-  .actions [data-do="guide"] {
-    font-size: 0;
-    gap: 0;
-    padding: 0 7px;
+    gap: 4px;
   }
   .controls {
     gap: 11px 7px;
