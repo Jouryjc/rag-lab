@@ -6,12 +6,12 @@ import threading
 import unittest
 from http.client import HTTPConnection
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 from rag import DATA, MODEL, Index, ModelError, Ollama, render
 from reproduce import controls, evaluate
-from server import make_server
+from server import Handler, make_server
 
 QUESTION = "个人版误删的文件能在回收站保留几天？"
 PAYLOAD = {"question": QUESTION, "k": 3, "index_title": True, "prompt_title": False}
@@ -132,3 +132,21 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(code, 502)
         self.assertEqual(json.loads(body)["error"], "服务未响应")
         self.assertFalse(self.server.available.locked())
+
+    def test_release_before_response(self):
+        # 在开始发送 HTTP 响应时检查锁，避免依赖客户端读完和服务端释放的先后顺序。
+        observed = []
+        respond = Handler.respond
+
+        def record_lock(handler, status, data):
+            observed.append((status, handler.server.available.locked()))
+            return respond(handler, status, data)
+
+        self.index.retrieve.return_value = {"prompt": "请求"}
+        self.llm.generate.side_effect = [{"answer": "7天"}, ModelError("服务未响应")]
+        with patch.object(Handler, "respond", record_lock):
+            self.assertEqual(self.call()[0], 200)
+            self.assertEqual(self.call()[0], 502)
+            with patch.object(self.index, "retrieve", side_effect=ValueError("编码失败")):
+                self.assertEqual(self.call()[0], 400)
+        self.assertEqual(observed, [(200, False), (502, False), (400, False)])

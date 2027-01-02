@@ -92,13 +92,15 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             retrieved = self.server.index.retrieve(**data)
             reply = self.server.llm.generate(retrieved["prompt"])
-            self.respond(200, {**retrieved, **reply})
+            status, result = 200, {**retrieved, **reply}
         except ValueError:
-            self.respond(400, {"error": "无法编码这条问题，请缩短文字后重试。"})
+            status, result = 400, {"error": "无法编码这条问题，请缩短文字后重试。"}
         except ModelError as exc:
-            self.respond(502, {"error": str(exc)})
+            status, result = 502, {"error": str(exc)}
         finally:
             self.server.available.release()
+        # 推理已结束，先释放名额再写响应，客户端收到结果后可以立即重试。
+        self.respond(status, result)
 
 
 def make_server(port, index, llm):
