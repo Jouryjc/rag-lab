@@ -132,7 +132,10 @@ function detail(row, data, tab) {
 
 export function lab(data, config, row, tab, live) {
   const title = `<div class="title"><div>
-    <h1>Naive RAG <span class="lesson">实验 01</span></h1>
+    <div class="mq-heading">
+      <h1>Naive RAG <span class="lesson">实验 01</span></h1>
+      <a class="mq-switch" href="#multi">实验 02 · Multi-Query ${icon("arrow", 15)}</a>
+    </div>
     <p>从文档切块到生成回答，看看版本名如何影响检索和答案。</p>
     </div><div class="actions"><button class="btn mode" data-do="mode"><i></i>${live ? "本地推理" : "实验回放"} ${icon("down", 15)}</button>
     <button class="btn" aria-label="实验指南" data-do="guide">${icon("book")}实验指南</button></div></div>`;

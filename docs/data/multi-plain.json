@@ -1,0 +1,3823 @@
+{
+  "defaultN": 4,
+  "docs": {
+    "C01": {
+      "plan": "团队版",
+      "text": "文件被删除后，会在回收站保留30天，逾期无法恢复。"
+    },
+    "C02": {
+      "plan": "企业版",
+      "text": "每个外部分享链接的默认有效期为30天，创建时可以调整。"
+    },
+    "C03": {
+      "plan": "通用",
+      "text": "所有版本的登录验证码有效期都是5分钟。"
+    },
+    "C04": {
+      "plan": "个人版",
+      "text": "单个文件的上传大小上限为2GB。"
+    },
+    "C05": {
+      "plan": "团队版",
+      "text": "系统每天自动备份一次，备份副本保留14天。"
+    },
+    "C06": {
+      "plan": "企业版",
+      "text": "文件被删除后，会在回收站保留90天，逾期无法恢复。"
+    },
+    "C07": {
+      "plan": "团队版",
+      "text": "每个外部分享链接的默认有效期为7天，创建时可以调整。"
+    },
+    "C08": {
+      "plan": "个人版",
+      "text": "系统每天自动备份一次，备份副本保留3天。"
+    },
+    "C09": {
+      "plan": "通用",
+      "text": "所有版本都可更改账号昵称，每个月最多改2次。"
+    },
+    "C10": {
+      "plan": "企业版",
+      "text": "单个文件的上传大小上限为100GB。"
+    },
+    "C11": {
+      "plan": "个人版",
+      "text": "文件被删除后，会在回收站保留7天，逾期无法恢复。"
+    },
+    "C12": {
+      "plan": "通用",
+      "text": "所有版本的操作记录均在审计页保存180天。"
+    },
+    "C13": {
+      "plan": "团队版",
+      "text": "单个文件的上传大小上限为20GB。"
+    },
+    "C14": {
+      "plan": "企业版",
+      "text": "系统每天自动备份一次，备份副本保留60天。"
+    },
+    "C15": {
+      "plan": "个人版",
+      "text": "每个外部分享链接的默认有效期为1天，创建时可以调整。"
+    }
+  },
+  "cases": [
+    {
+      "n": 1,
+      "kind": "双条件",
+      "question": "团队版要给客户发大文件，单个文件能传多大，外链默认几天失效？",
+      "gold": [
+        "C13",
+        "C07"
+      ],
+      "expected": "20GB、7天",
+      "queries": [
+        "团队版要给客户发大文件，单个文件能传多大，外链默认几天失效？",
+        "团队版大文件上传限制，单个文件最大上传大小是多少？团队版外链默认失效时间是几天？",
+        "团队版中，客户通过外链分享的大文件最大上传大小是多少？团队版外链默认失效时间是几天？"
+      ],
+      "rewrite": {
+        "raw": "{\n\"q1\": \"团队版大文件上传限制，单个文件最大上传大小是多少？团队版外链默认失效时间是几天？\",\n\"q2\": \"团队版中，客户通过外链分享的大文件最大上传大小是多少？团队版外链默认失效时间是几天？\" }",
+        "inputTokens": 116,
+        "outputTokens": 66,
+        "timeMs": 3076
+      },
+      "rankings": [
+        [
+          {
+            "id": "C13",
+            "score": 0.673889
+          },
+          {
+            "id": "C07",
+            "score": 0.66133
+          },
+          {
+            "id": "C02",
+            "score": 0.654187
+          },
+          {
+            "id": "C10",
+            "score": 0.649738
+          },
+          {
+            "id": "C15",
+            "score": 0.646077
+          },
+          {
+            "id": "C04",
+            "score": 0.631675
+          },
+          {
+            "id": "C01",
+            "score": 0.581867
+          },
+          {
+            "id": "C06",
+            "score": 0.562327
+          },
+          {
+            "id": "C05",
+            "score": 0.559195
+          }
+        ],
+        [
+          {
+            "id": "C13",
+            "score": 0.794673
+          },
+          {
+            "id": "C10",
+            "score": 0.75587
+          },
+          {
+            "id": "C04",
+            "score": 0.739891
+          }
+        ],
+        [
+          {
+            "id": "C07",
+            "score": 0.704561
+          },
+          {
+            "id": "C13",
+            "score": 0.693464
+          },
+          {
+            "id": "C15",
+            "score": 0.687925
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C13",
+            "C07",
+            "C02"
+          ],
+          "answer": "20GB、7天",
+          "sources": [
+            "C13",
+            "C07"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"20GB\",\n        \"source\": \"C13\"\n    },\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    }\n]\n}",
+          "inputTokens": 186,
+          "outputTokens": 51,
+          "timeMs": 1312
+        },
+        "concat": {
+          "top": [
+            "C13",
+            "C07",
+            "C02"
+          ],
+          "answer": "20GB、7天",
+          "sources": [
+            "C13",
+            "C07"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"20GB\",\n        \"source\": \"C13\"\n    },\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    }\n]\n}",
+          "inputTokens": 186,
+          "outputTokens": 51,
+          "timeMs": 1023
+        },
+        "round": {
+          "top": [
+            "C13",
+            "C07",
+            "C10"
+          ],
+          "answer": "20GB、7天",
+          "sources": [
+            "C13",
+            "C07"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"20GB\",\n        \"source\": \"C13\"\n    },\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    }\n]\n}",
+          "inputTokens": 182,
+          "outputTokens": 51,
+          "timeMs": 1080
+        },
+        "rrf": {
+          "top": [
+            "C13",
+            "C07",
+            "C10"
+          ],
+          "answer": "20GB、7天",
+          "sources": [
+            "C13",
+            "C07"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"20GB\",\n        \"source\": \"C13\"\n    },\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    }\n]\n}",
+          "inputTokens": 182,
+          "outputTokens": 51,
+          "timeMs": 969
+        }
+      }
+    },
+    {
+      "n": 2,
+      "kind": "双条件",
+      "question": "个人版给人发分享链接，单个文件上限多少 GB，链接默认能用几天？",
+      "gold": [
+        "C04",
+        "C15"
+      ],
+      "expected": "2GB、1天",
+      "queries": [
+        "个人版给人发分享链接，单个文件上限多少 GB，链接默认能用几天？",
+        "个人版用户发送分享链接时，单个文件的大小上限是多少GB？分享链接默认的有效期是几天？",
+        "个人版用户分享文件时，单个文件的最大容量限制是多少GB？默认的分享链接有效期是几天？"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"个人版用户发送分享链接时，单个文件的大小上限是多少GB？分享链接默认的有效期是几天？\", \"q2\": \"个人版用户分享文件时，单个文件的最大容量限制是多少GB？默认的分享链接有效期是几天？\" }",
+        "inputTokens": 113,
+        "outputTokens": 65,
+        "timeMs": 1347
+      },
+      "rankings": [
+        [
+          {
+            "id": "C15",
+            "score": 0.774501
+          },
+          {
+            "id": "C07",
+            "score": 0.744284
+          },
+          {
+            "id": "C02",
+            "score": 0.742955
+          },
+          {
+            "id": "C04",
+            "score": 0.661464
+          },
+          {
+            "id": "C08",
+            "score": 0.638224
+          },
+          {
+            "id": "C13",
+            "score": 0.635792
+          },
+          {
+            "id": "C10",
+            "score": 0.628586
+          },
+          {
+            "id": "C05",
+            "score": 0.621029
+          },
+          {
+            "id": "C14",
+            "score": 0.597772
+          }
+        ],
+        [
+          {
+            "id": "C15",
+            "score": 0.77378
+          },
+          {
+            "id": "C07",
+            "score": 0.741929
+          },
+          {
+            "id": "C02",
+            "score": 0.739332
+          }
+        ],
+        [
+          {
+            "id": "C15",
+            "score": 0.716251
+          },
+          {
+            "id": "C02",
+            "score": 0.686828
+          },
+          {
+            "id": "C07",
+            "score": 0.684813
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C15",
+            "C07",
+            "C02"
+          ],
+          "answer": "资料不足、1天",
+          "sources": [
+            "C15",
+            "C15"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"资料不足\",\n        \"source\": \"C15\"\n    },\n    {\n        \"value\": \"1天\",\n        \"source\": \"C15\"\n    }\n]\n}",
+          "inputTokens": 187,
+          "outputTokens": 50,
+          "timeMs": 1156
+        },
+        "concat": {
+          "top": [
+            "C15",
+            "C07",
+            "C02"
+          ],
+          "answer": "资料不足、1天",
+          "sources": [
+            "C15",
+            "C15"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"资料不足\",\n        \"source\": \"C15\"\n    },\n    {\n        \"value\": \"1天\",\n        \"source\": \"C15\"\n    }\n]\n}",
+          "inputTokens": 187,
+          "outputTokens": 50,
+          "timeMs": 960
+        },
+        "round": {
+          "top": [
+            "C15",
+            "C07",
+            "C02"
+          ],
+          "answer": "资料不足、1天",
+          "sources": [
+            "C15",
+            "C15"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"资料不足\",\n        \"source\": \"C15\"\n    },\n    {\n        \"value\": \"1天\",\n        \"source\": \"C15\"\n    }\n]\n}",
+          "inputTokens": 187,
+          "outputTokens": 50,
+          "timeMs": 939
+        },
+        "rrf": {
+          "top": [
+            "C15",
+            "C07",
+            "C02"
+          ],
+          "answer": "资料不足、1天",
+          "sources": [
+            "C15",
+            "C15"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"资料不足\",\n        \"source\": \"C15\"\n    },\n    {\n        \"value\": \"1天\",\n        \"source\": \"C15\"\n    }\n]\n}",
+          "inputTokens": 187,
+          "outputTokens": 50,
+          "timeMs": 937
+        }
+      }
+    },
+    {
+      "n": 3,
+      "kind": "双条件",
+      "question": "企业版同事要往外发资料。单文件上传上限多少，分享链接默认有效期多长？",
+      "gold": [
+        "C10",
+        "C02"
+      ],
+      "expected": "100GB、30天",
+      "queries": [
+        "企业版同事要往外发资料。单文件上传上限多少，分享链接默认有效期多长？",
+        "企业版企业文件上传上限，单文件上传是否有限制，分享链接默认有效期是多久",
+        "企业版用户单文件上传上限是多少，分享链接默认有效期是多久"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"企业版企业文件上传上限，单文件上传是否有限制，分享链接默认有效期是多久\", \"q2\": \"企业版用户单文件上传上限是多少，分享链接默认有效期是多久\" }",
+        "inputTokens": 114,
+        "outputTokens": 50,
+        "timeMs": 1055
+      },
+      "rankings": [
+        [
+          {
+            "id": "C02",
+            "score": 0.754335
+          },
+          {
+            "id": "C15",
+            "score": 0.729828
+          },
+          {
+            "id": "C10",
+            "score": 0.708511
+          },
+          {
+            "id": "C07",
+            "score": 0.707518
+          },
+          {
+            "id": "C13",
+            "score": 0.667241
+          },
+          {
+            "id": "C04",
+            "score": 0.665842
+          },
+          {
+            "id": "C14",
+            "score": 0.610929
+          },
+          {
+            "id": "C05",
+            "score": 0.581584
+          },
+          {
+            "id": "C08",
+            "score": 0.578665
+          }
+        ],
+        [
+          {
+            "id": "C10",
+            "score": 0.757851
+          },
+          {
+            "id": "C02",
+            "score": 0.738075
+          },
+          {
+            "id": "C15",
+            "score": 0.705567
+          }
+        ],
+        [
+          {
+            "id": "C02",
+            "score": 0.755793
+          },
+          {
+            "id": "C15",
+            "score": 0.7387
+          },
+          {
+            "id": "C10",
+            "score": 0.727667
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C02",
+            "C15",
+            "C10"
+          ],
+          "answer": "100GB、30天",
+          "sources": [
+            "C10",
+            "C02"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"100GB\",\n        \"source\": \"C10\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+          "inputTokens": 185,
+          "outputTokens": 53,
+          "timeMs": 1216
+        },
+        "concat": {
+          "top": [
+            "C02",
+            "C15",
+            "C10"
+          ],
+          "answer": "100GB、30天",
+          "sources": [
+            "C10",
+            "C02"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"100GB\",\n        \"source\": \"C10\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+          "inputTokens": 185,
+          "outputTokens": 53,
+          "timeMs": 1010
+        },
+        "round": {
+          "top": [
+            "C02",
+            "C10",
+            "C15"
+          ],
+          "answer": "100GB、30天",
+          "sources": [
+            "C10",
+            "C02"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"100GB\",\n        \"source\": \"C10\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+          "inputTokens": 185,
+          "outputTokens": 53,
+          "timeMs": 1210
+        },
+        "rrf": {
+          "top": [
+            "C02",
+            "C10",
+            "C15"
+          ],
+          "answer": "100GB、30天",
+          "sources": [
+            "C10",
+            "C02"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"100GB\",\n        \"source\": \"C10\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+          "inputTokens": 185,
+          "outputTokens": 53,
+          "timeMs": 1009
+        }
+      }
+    },
+    {
+      "n": 4,
+      "kind": "双条件",
+      "question": "个人版删错了东西，回收站能放几天？每天自动留的副本又能存几天？",
+      "gold": [
+        "C11",
+        "C08"
+      ],
+      "expected": "7天、3天",
+      "queries": [
+        "个人版删错了东西，回收站能放几天？每天自动留的副本又能存几天？",
+        "个人版套餐的回收站保留期限是多少天？",
+        "个人版套餐每天自动保存的副本保留期限是多少天？"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"个人版套餐的回收站保留期限是多少天？\", \"q2\": \"个人版套餐每天自动保存的副本保留期限是多少天？\" }",
+        "inputTokens": 114,
+        "outputTokens": 39,
+        "timeMs": 846
+      },
+      "rankings": [
+        [
+          {
+            "id": "C11",
+            "score": 0.779473
+          },
+          {
+            "id": "C01",
+            "score": 0.766545
+          },
+          {
+            "id": "C06",
+            "score": 0.74677
+          },
+          {
+            "id": "C08",
+            "score": 0.657905
+          },
+          {
+            "id": "C05",
+            "score": 0.644356
+          },
+          {
+            "id": "C14",
+            "score": 0.640361
+          },
+          {
+            "id": "C12",
+            "score": 0.61063
+          },
+          {
+            "id": "C15",
+            "score": 0.601635
+          },
+          {
+            "id": "C07",
+            "score": 0.579574
+          }
+        ],
+        [
+          {
+            "id": "C11",
+            "score": 0.67401
+          },
+          {
+            "id": "C01",
+            "score": 0.664987
+          },
+          {
+            "id": "C06",
+            "score": 0.655056
+          }
+        ],
+        [
+          {
+            "id": "C08",
+            "score": 0.752052
+          },
+          {
+            "id": "C05",
+            "score": 0.739479
+          },
+          {
+            "id": "C14",
+            "score": 0.733716
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C11",
+            "C01",
+            "C06"
+          ],
+          "answer": "7天、资料不足",
+          "sources": [
+            "C11",
+            "无"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    },\n    {\n        \"value\": \"资料不足\",\n        \"source\": \"无\"\n    }\n]\n}",
+          "inputTokens": 189,
+          "outputTokens": 48,
+          "timeMs": 1127
+        },
+        "concat": {
+          "top": [
+            "C11",
+            "C01",
+            "C06"
+          ],
+          "answer": "7天、资料不足",
+          "sources": [
+            "C11",
+            "无"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    },\n    {\n        \"value\": \"资料不足\",\n        \"source\": \"无\"\n    }\n]\n}",
+          "inputTokens": 189,
+          "outputTokens": 48,
+          "timeMs": 901
+        },
+        "round": {
+          "top": [
+            "C11",
+            "C08",
+            "C01"
+          ],
+          "answer": "7天、3天",
+          "sources": [
+            "C11",
+            "C08"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    },\n    {\n        \"value\": \"3天\",\n        \"source\": \"C08\"\n    }\n]\n}",
+          "inputTokens": 184,
+          "outputTokens": 50,
+          "timeMs": 1109
+        },
+        "rrf": {
+          "top": [
+            "C11",
+            "C01",
+            "C06"
+          ],
+          "answer": "7天、资料不足",
+          "sources": [
+            "C11",
+            "无"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    },\n    {\n        \"value\": \"资料不足\",\n        \"source\": \"无\"\n    }\n]\n}",
+          "inputTokens": 189,
+          "outputTokens": 48,
+          "timeMs": 920
+        }
+      }
+    },
+    {
+      "n": 5,
+      "kind": "双条件",
+      "question": "团队版的回收站保留期和自动备份副本的保存期各是多久？",
+      "gold": [
+        "C01",
+        "C05"
+      ],
+      "expected": "30天、14天",
+      "queries": [
+        "团队版的回收站保留期和自动备份副本的保存期各是多久？",
+        "团队版 回收站 保留期, 团队版 自动备份副本 保存期",
+        "团队计划 回收站 保留期, 团队计划 自动备份副本 保存期"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"团队版 回收站 保留期, 团队版 自动备份副本 保存期\", \"q2\": \"团队计划 回收站 保留期, 团队计划 自动备份副本 保存期\" }",
+        "inputTokens": 111,
+        "outputTokens": 57,
+        "timeMs": 1152
+      },
+      "rankings": [
+        [
+          {
+            "id": "C05",
+            "score": 0.688383
+          },
+          {
+            "id": "C01",
+            "score": 0.671309
+          },
+          {
+            "id": "C14",
+            "score": 0.669732
+          },
+          {
+            "id": "C08",
+            "score": 0.66326
+          },
+          {
+            "id": "C06",
+            "score": 0.640474
+          },
+          {
+            "id": "C11",
+            "score": 0.636931
+          },
+          {
+            "id": "C07",
+            "score": 0.60638
+          },
+          {
+            "id": "C02",
+            "score": 0.59766
+          },
+          {
+            "id": "C15",
+            "score": 0.594434
+          }
+        ],
+        [
+          {
+            "id": "C01",
+            "score": 0.699117
+          },
+          {
+            "id": "C05",
+            "score": 0.692148
+          },
+          {
+            "id": "C14",
+            "score": 0.664237
+          }
+        ],
+        [
+          {
+            "id": "C01",
+            "score": 0.668753
+          },
+          {
+            "id": "C05",
+            "score": 0.652733
+          },
+          {
+            "id": "C14",
+            "score": 0.625031
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C05",
+            "C01",
+            "C14"
+          ],
+          "answer": "30天、14天",
+          "sources": [
+            "C01",
+            "C05"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    },\n    {\n        \"value\": \"14天\",\n        \"source\": \"C05\"\n    }\n]\n}",
+          "inputTokens": 179,
+          "outputTokens": 52,
+          "timeMs": 1144
+        },
+        "concat": {
+          "top": [
+            "C05",
+            "C01",
+            "C14"
+          ],
+          "answer": "30天、14天",
+          "sources": [
+            "C01",
+            "C05"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    },\n    {\n        \"value\": \"14天\",\n        \"source\": \"C05\"\n    }\n]\n}",
+          "inputTokens": 179,
+          "outputTokens": 52,
+          "timeMs": 988
+        },
+        "round": {
+          "top": [
+            "C05",
+            "C01",
+            "C14"
+          ],
+          "answer": "30天、14天",
+          "sources": [
+            "C01",
+            "C05"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    },\n    {\n        \"value\": \"14天\",\n        \"source\": \"C05\"\n    }\n]\n}",
+          "inputTokens": 179,
+          "outputTokens": 52,
+          "timeMs": 977
+        },
+        "rrf": {
+          "top": [
+            "C01",
+            "C05",
+            "C14"
+          ],
+          "answer": "30天、14天",
+          "sources": [
+            "C01",
+            "C05"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    },\n    {\n        \"value\": \"14天\",\n        \"source\": \"C05\"\n    }\n]\n}",
+          "inputTokens": 179,
+          "outputTokens": 52,
+          "timeMs": 1194
+        }
+      }
+    },
+    {
+      "n": 6,
+      "kind": "双条件",
+      "question": "企业版文件被删后还能在回收站里找几天，自动备份留多久？",
+      "gold": [
+        "C06",
+        "C14"
+      ],
+      "expected": "90天、60天",
+      "queries": [
+        "企业版文件被删后还能在回收站里找几天，自动备份留多久？",
+        "企业版文件被删后还能在回收站里找几天, 自动备份留多久, 套餐版本: 企业版",
+        "企业版文件被永久删除后还能在回收站里找几天, 自动备份留多久, 套餐版本: 企业版"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"企业版文件被删后还能在回收站里找几天, 自动备份留多久, 套餐版本: 企业版\", \"q2\": \"企业版文件被永久删除后还能在回收站里找几天, 自动备份留多久, 套餐版本: 企业版\" }",
+        "inputTokens": 112,
+        "outputTokens": 74,
+        "timeMs": 1517
+      },
+      "rankings": [
+        [
+          {
+            "id": "C06",
+            "score": 0.798165
+          },
+          {
+            "id": "C01",
+            "score": 0.782564
+          },
+          {
+            "id": "C11",
+            "score": 0.759709
+          },
+          {
+            "id": "C14",
+            "score": 0.692571
+          },
+          {
+            "id": "C08",
+            "score": 0.657425
+          },
+          {
+            "id": "C05",
+            "score": 0.653306
+          },
+          {
+            "id": "C02",
+            "score": 0.608889
+          },
+          {
+            "id": "C12",
+            "score": 0.601898
+          },
+          {
+            "id": "C15",
+            "score": 0.561172
+          }
+        ],
+        [
+          {
+            "id": "C06",
+            "score": 0.802847
+          },
+          {
+            "id": "C01",
+            "score": 0.790149
+          },
+          {
+            "id": "C11",
+            "score": 0.765337
+          }
+        ],
+        [
+          {
+            "id": "C06",
+            "score": 0.802556
+          },
+          {
+            "id": "C01",
+            "score": 0.786756
+          },
+          {
+            "id": "C11",
+            "score": 0.759724
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C06",
+            "C01",
+            "C11"
+          ],
+          "answer": "90天、无",
+          "sources": [
+            "C06",
+            "无"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    },\n    {\n        \"value\": \"无\",\n        \"source\": \"无\"\n    }\n]\n}",
+          "inputTokens": 187,
+          "outputTokens": 48,
+          "timeMs": 1224
+        },
+        "concat": {
+          "top": [
+            "C06",
+            "C01",
+            "C11"
+          ],
+          "answer": "90天、无",
+          "sources": [
+            "C06",
+            "无"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    },\n    {\n        \"value\": \"无\",\n        \"source\": \"无\"\n    }\n]\n}",
+          "inputTokens": 187,
+          "outputTokens": 48,
+          "timeMs": 1003
+        },
+        "round": {
+          "top": [
+            "C06",
+            "C01",
+            "C11"
+          ],
+          "answer": "90天、无",
+          "sources": [
+            "C06",
+            "无"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    },\n    {\n        \"value\": \"无\",\n        \"source\": \"无\"\n    }\n]\n}",
+          "inputTokens": 187,
+          "outputTokens": 48,
+          "timeMs": 961
+        },
+        "rrf": {
+          "top": [
+            "C06",
+            "C01",
+            "C11"
+          ],
+          "answer": "90天、无",
+          "sources": [
+            "C06",
+            "无"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    },\n    {\n        \"value\": \"无\",\n        \"source\": \"无\"\n    }\n]\n}",
+          "inputTokens": 187,
+          "outputTokens": 48,
+          "timeMs": 948
+        }
+      }
+    },
+    {
+      "n": 7,
+      "kind": "双条件",
+      "question": "团队版上传的单份资料最大多大？不小心删掉，在回收站留几天？",
+      "gold": [
+        "C13",
+        "C01"
+      ],
+      "expected": "20GB、30天",
+      "queries": [
+        "团队版上传的单份资料最大多大？不小心删掉，在回收站留几天？",
+        "团队版团队成员上传的单份资料最大文件大小是多少？",
+        "团队版在回收站中删除的资料保留几天？"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"团队版团队成员上传的单份资料最大文件大小是多少？\", \"q2\": \"团队版在回收站中删除的资料保留几天？\" }",
+        "inputTokens": 113,
+        "outputTokens": 41,
+        "timeMs": 889
+      },
+      "rankings": [
+        [
+          {
+            "id": "C01",
+            "score": 0.693789
+          },
+          {
+            "id": "C13",
+            "score": 0.662664
+          },
+          {
+            "id": "C06",
+            "score": 0.655163
+          },
+          {
+            "id": "C11",
+            "score": 0.646784
+          },
+          {
+            "id": "C05",
+            "score": 0.624406
+          },
+          {
+            "id": "C10",
+            "score": 0.614238
+          },
+          {
+            "id": "C04",
+            "score": 0.607292
+          },
+          {
+            "id": "C14",
+            "score": 0.601937
+          },
+          {
+            "id": "C12",
+            "score": 0.590578
+          }
+        ],
+        [
+          {
+            "id": "C13",
+            "score": 0.764733
+          },
+          {
+            "id": "C10",
+            "score": 0.689344
+          },
+          {
+            "id": "C04",
+            "score": 0.680279
+          }
+        ],
+        [
+          {
+            "id": "C01",
+            "score": 0.806106
+          },
+          {
+            "id": "C06",
+            "score": 0.758937
+          },
+          {
+            "id": "C11",
+            "score": 0.757489
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C01",
+            "C13",
+            "C06"
+          ],
+          "answer": "20GB、30天",
+          "sources": [
+            "C13",
+            "C01"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"20GB\",\n        \"source\": \"C13\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    }\n]\n}",
+          "inputTokens": 184,
+          "outputTokens": 52,
+          "timeMs": 1160
+        },
+        "concat": {
+          "top": [
+            "C01",
+            "C13",
+            "C06"
+          ],
+          "answer": "20GB、30天",
+          "sources": [
+            "C13",
+            "C01"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"20GB\",\n        \"source\": \"C13\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    }\n]\n}",
+          "inputTokens": 184,
+          "outputTokens": 52,
+          "timeMs": 1044
+        },
+        "round": {
+          "top": [
+            "C01",
+            "C13",
+            "C10"
+          ],
+          "answer": "20GB、30天",
+          "sources": [
+            "C13",
+            "C01"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"20GB\",\n        \"source\": \"C13\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 52,
+          "timeMs": 1155
+        },
+        "rrf": {
+          "top": [
+            "C01",
+            "C13",
+            "C06"
+          ],
+          "answer": "20GB、30天",
+          "sources": [
+            "C13",
+            "C01"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"20GB\",\n        \"source\": \"C13\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    }\n]\n}",
+          "inputTokens": 184,
+          "outputTokens": 52,
+          "timeMs": 1120
+        }
+      }
+    },
+    {
+      "n": 8,
+      "kind": "双条件",
+      "question": "企业版一份文件能传多大？如果删了，回收站给我留多久？",
+      "gold": [
+        "C10",
+        "C06"
+      ],
+      "expected": "100GB、90天",
+      "queries": [
+        "企业版一份文件能传多大？如果删了，回收站给我留多久？",
+        "企业版文件上传大小限制是多少？",
+        "企业版回收站保留时间是多久？"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"企业版文件上传大小限制是多少？\", \"q2\": \"企业版回收站保留时间是多久？\" }",
+        "inputTokens": 112,
+        "outputTokens": 32,
+        "timeMs": 696
+      },
+      "rankings": [
+        [
+          {
+            "id": "C06",
+            "score": 0.749352
+          },
+          {
+            "id": "C01",
+            "score": 0.717401
+          },
+          {
+            "id": "C11",
+            "score": 0.709701
+          },
+          {
+            "id": "C10",
+            "score": 0.606452
+          },
+          {
+            "id": "C14",
+            "score": 0.593998
+          },
+          {
+            "id": "C12",
+            "score": 0.589205
+          },
+          {
+            "id": "C02",
+            "score": 0.573451
+          },
+          {
+            "id": "C13",
+            "score": 0.566616
+          },
+          {
+            "id": "C04",
+            "score": 0.562232
+          }
+        ],
+        [
+          {
+            "id": "C10",
+            "score": 0.827054
+          },
+          {
+            "id": "C13",
+            "score": 0.761905
+          },
+          {
+            "id": "C04",
+            "score": 0.759691
+          }
+        ],
+        [
+          {
+            "id": "C06",
+            "score": 0.723778
+          },
+          {
+            "id": "C01",
+            "score": 0.683683
+          },
+          {
+            "id": "C11",
+            "score": 0.663294
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C06",
+            "C01",
+            "C11"
+          ],
+          "answer": "资料、90天",
+          "sources": [
+            "C06",
+            "C06"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"资料\",\n        \"source\": \"C06\"\n    },\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    }\n]\n}",
+          "inputTokens": 187,
+          "outputTokens": 50,
+          "timeMs": 1012
+        },
+        "concat": {
+          "top": [
+            "C06",
+            "C01",
+            "C11"
+          ],
+          "answer": "资料、90天",
+          "sources": [
+            "C06",
+            "C06"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"资料\",\n        \"source\": \"C06\"\n    },\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    }\n]\n}",
+          "inputTokens": 187,
+          "outputTokens": 50,
+          "timeMs": 977
+        },
+        "round": {
+          "top": [
+            "C06",
+            "C10",
+            "C01"
+          ],
+          "answer": "100GB、90天",
+          "sources": [
+            "C10",
+            "C06"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"100GB\",\n        \"source\": \"C10\"\n    },\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    }\n]\n}",
+          "inputTokens": 184,
+          "outputTokens": 53,
+          "timeMs": 1163
+        },
+        "rrf": {
+          "top": [
+            "C06",
+            "C01",
+            "C11"
+          ],
+          "answer": "资料、90天",
+          "sources": [
+            "C06",
+            "C06"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"资料\",\n        \"source\": \"C06\"\n    },\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    }\n]\n}",
+          "inputTokens": 187,
+          "outputTokens": 50,
+          "timeMs": 957
+        }
+      }
+    },
+    {
+      "n": 9,
+      "kind": "双条件",
+      "question": "个人版误删文件能保留几天，上传一个文件有多大的限制？",
+      "gold": [
+        "C11",
+        "C04"
+      ],
+      "expected": "7天、2GB",
+      "queries": [
+        "个人版误删文件能保留几天，上传一个文件有多大的限制？",
+        "个人版误删文件能保留几天，个人版上传一个文件有多大的限制？套餐版本：个人版",
+        "个人版误删文件能保留几天，个人版下载一个文件有多大的限制？套餐版本：个人版"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"个人版误删文件能保留几天，个人版上传一个文件有多大的限制？套餐版本：个人版\", \"q2\": \"个人版误删文件能保留几天，个人版下载一个文件有多大的限制？套餐版本：个人版\" }",
+        "inputTokens": 109,
+        "outputTokens": 61,
+        "timeMs": 1258
+      },
+      "rankings": [
+        [
+          {
+            "id": "C04",
+            "score": 0.66001
+          },
+          {
+            "id": "C11",
+            "score": 0.656183
+          },
+          {
+            "id": "C10",
+            "score": 0.638084
+          },
+          {
+            "id": "C01",
+            "score": 0.636427
+          },
+          {
+            "id": "C06",
+            "score": 0.633255
+          },
+          {
+            "id": "C13",
+            "score": 0.632664
+          },
+          {
+            "id": "C08",
+            "score": 0.619018
+          },
+          {
+            "id": "C12",
+            "score": 0.60266
+          },
+          {
+            "id": "C05",
+            "score": 0.601237
+          }
+        ],
+        [
+          {
+            "id": "C08",
+            "score": 0.660017
+          },
+          {
+            "id": "C04",
+            "score": 0.657491
+          },
+          {
+            "id": "C11",
+            "score": 0.646108
+          }
+        ],
+        [
+          {
+            "id": "C11",
+            "score": 0.653702
+          },
+          {
+            "id": "C08",
+            "score": 0.649047
+          },
+          {
+            "id": "C01",
+            "score": 0.63741
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C04",
+            "C11",
+            "C10"
+          ],
+          "answer": "7天、2GB",
+          "sources": [
+            "[C11]",
+            "[C04]"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"[C11]\"\n    },\n    {\n        \"value\": \"2GB\",\n        \"source\": \"[C04]\"\n    }\n]\n}",
+          "inputTokens": 174,
+          "outputTokens": 50,
+          "timeMs": 1091
+        },
+        "concat": {
+          "top": [
+            "C04",
+            "C11",
+            "C10"
+          ],
+          "answer": "7天、2GB",
+          "sources": [
+            "[C11]",
+            "[C04]"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"[C11]\"\n    },\n    {\n        \"value\": \"2GB\",\n        \"source\": \"[C04]\"\n    }\n]\n}",
+          "inputTokens": 174,
+          "outputTokens": 50,
+          "timeMs": 951
+        },
+        "round": {
+          "top": [
+            "C04",
+            "C08",
+            "C11"
+          ],
+          "answer": "7天、2GB",
+          "sources": [
+            "[C11]",
+            "[C04]"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"[C11]\"\n    },\n    {\n        \"value\": \"2GB\",\n        \"source\": \"[C04]\"\n    }\n]\n}",
+          "inputTokens": 173,
+          "outputTokens": 50,
+          "timeMs": 1105
+        },
+        "rrf": {
+          "top": [
+            "C11",
+            "C04",
+            "C08"
+          ],
+          "answer": "7天、2GB",
+          "sources": [
+            "C11",
+            "C04"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    },\n    {\n        \"value\": \"2GB\",\n        \"source\": \"C04\"\n    }\n]\n}",
+          "inputTokens": 173,
+          "outputTokens": 50,
+          "timeMs": 1044
+        }
+      }
+    },
+    {
+      "n": 10,
+      "kind": "双条件",
+      "question": "个人版的分享链接默认几天后不能用了？自动备份的副本能留多久？",
+      "gold": [
+        "C15",
+        "C08"
+      ],
+      "expected": "1天、3天",
+      "queries": [
+        "个人版的分享链接默认几天后不能用了？自动备份的副本能留多久？",
+        "个人版用户分享链接的有效期是几天？",
+        "自动备份的副本在个人版中能保留多久？"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"个人版用户分享链接的有效期是几天？\", \"q2\": \"自动备份的副本在个人版中能保留多久？\" }",
+        "inputTokens": 112,
+        "outputTokens": 37,
+        "timeMs": 808
+      },
+      "rankings": [
+        [
+          {
+            "id": "C08",
+            "score": 0.788564
+          },
+          {
+            "id": "C05",
+            "score": 0.761963
+          },
+          {
+            "id": "C14",
+            "score": 0.741449
+          },
+          {
+            "id": "C15",
+            "score": 0.736521
+          },
+          {
+            "id": "C07",
+            "score": 0.713786
+          },
+          {
+            "id": "C02",
+            "score": 0.706467
+          },
+          {
+            "id": "C11",
+            "score": 0.6218
+          },
+          {
+            "id": "C01",
+            "score": 0.613391
+          },
+          {
+            "id": "C06",
+            "score": 0.598279
+          }
+        ],
+        [
+          {
+            "id": "C15",
+            "score": 0.790992
+          },
+          {
+            "id": "C07",
+            "score": 0.771398
+          },
+          {
+            "id": "C02",
+            "score": 0.769355
+          }
+        ],
+        [
+          {
+            "id": "C08",
+            "score": 0.784176
+          },
+          {
+            "id": "C05",
+            "score": 0.761717
+          },
+          {
+            "id": "C14",
+            "score": 0.76168
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C08",
+            "C05",
+            "C14"
+          ],
+          "answer": "资料不足、3天",
+          "sources": [
+            "C08",
+            "C08"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"资料不足\",\n        \"source\": \"C08\"\n    },\n    {\n        \"value\": \"3天\",\n        \"source\": \"C08\"\n    }\n]\n}",
+          "inputTokens": 175,
+          "outputTokens": 50,
+          "timeMs": 1128
+        },
+        "concat": {
+          "top": [
+            "C08",
+            "C05",
+            "C14"
+          ],
+          "answer": "资料不足、3天",
+          "sources": [
+            "C08",
+            "C08"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"资料不足\",\n        \"source\": \"C08\"\n    },\n    {\n        \"value\": \"3天\",\n        \"source\": \"C08\"\n    }\n]\n}",
+          "inputTokens": 175,
+          "outputTokens": 50,
+          "timeMs": 953
+        },
+        "round": {
+          "top": [
+            "C08",
+            "C15",
+            "C05"
+          ],
+          "answer": "1天、3天",
+          "sources": [
+            "C15",
+            "C08"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"1天\",\n        \"source\": \"C15\"\n    },\n    {\n        \"value\": \"3天\",\n        \"source\": \"C08\"\n    }\n]\n}",
+          "inputTokens": 178,
+          "outputTokens": 50,
+          "timeMs": 1114
+        },
+        "rrf": {
+          "top": [
+            "C08",
+            "C05",
+            "C14"
+          ],
+          "answer": "资料不足、3天",
+          "sources": [
+            "C08",
+            "C08"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"资料不足\",\n        \"source\": \"C08\"\n    },\n    {\n        \"value\": \"3天\",\n        \"source\": \"C08\"\n    }\n]\n}",
+          "inputTokens": 175,
+          "outputTokens": 50,
+          "timeMs": 963
+        }
+      }
+    },
+    {
+      "n": 11,
+      "kind": "双条件",
+      "question": "企业版，自动备份保留几天？发给客户的链接默认有效多久？",
+      "gold": [
+        "C14",
+        "C02"
+      ],
+      "expected": "60天、30天",
+      "queries": [
+        "企业版，自动备份保留几天？发给客户的链接默认有效多久？",
+        "企业版套餐，自动备份保留几天？",
+        "企业版套餐，发给客户的链接默认有效多久？"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"企业版套餐，自动备份保留几天？\", \"q2\": \"企业版套餐，发给客户的链接默认有效多久？\" }",
+        "inputTokens": 109,
+        "outputTokens": 36,
+        "timeMs": 804
+      },
+      "rankings": [
+        [
+          {
+            "id": "C14",
+            "score": 0.734038
+          },
+          {
+            "id": "C02",
+            "score": 0.727697
+          },
+          {
+            "id": "C08",
+            "score": 0.716773
+          },
+          {
+            "id": "C05",
+            "score": 0.707082
+          },
+          {
+            "id": "C15",
+            "score": 0.684719
+          },
+          {
+            "id": "C07",
+            "score": 0.679017
+          },
+          {
+            "id": "C12",
+            "score": 0.625586
+          },
+          {
+            "id": "C06",
+            "score": 0.617706
+          },
+          {
+            "id": "C01",
+            "score": 0.587764
+          }
+        ],
+        [
+          {
+            "id": "C14",
+            "score": 0.802459
+          },
+          {
+            "id": "C08",
+            "score": 0.771502
+          },
+          {
+            "id": "C05",
+            "score": 0.76837
+          }
+        ],
+        [
+          {
+            "id": "C02",
+            "score": 0.721659
+          },
+          {
+            "id": "C07",
+            "score": 0.675728
+          },
+          {
+            "id": "C15",
+            "score": 0.672769
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C14",
+            "C02",
+            "C08"
+          ],
+          "answer": "60天、30天",
+          "sources": [
+            "C14",
+            "C02"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"60天\",\n        \"source\": \"C14\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+          "inputTokens": 176,
+          "outputTokens": 52,
+          "timeMs": 1124
+        },
+        "concat": {
+          "top": [
+            "C14",
+            "C02",
+            "C08"
+          ],
+          "answer": "60天、30天",
+          "sources": [
+            "C14",
+            "C02"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"60天\",\n        \"source\": \"C14\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+          "inputTokens": 176,
+          "outputTokens": 52,
+          "timeMs": 1041
+        },
+        "round": {
+          "top": [
+            "C14",
+            "C02",
+            "C08"
+          ],
+          "answer": "60天、30天",
+          "sources": [
+            "C14",
+            "C02"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"60天\",\n        \"source\": \"C14\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+          "inputTokens": 176,
+          "outputTokens": 52,
+          "timeMs": 976
+        },
+        "rrf": {
+          "top": [
+            "C14",
+            "C02",
+            "C08"
+          ],
+          "answer": "60天、30天",
+          "sources": [
+            "C14",
+            "C02"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"60天\",\n        \"source\": \"C14\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+          "inputTokens": 176,
+          "outputTokens": 52,
+          "timeMs": 984
+        }
+      }
+    },
+    {
+      "n": 12,
+      "kind": "双条件",
+      "question": "团队版的外链默认多久过期，每天的备份又保留多久？",
+      "gold": [
+        "C07",
+        "C05"
+      ],
+      "expected": "7天、14天",
+      "queries": [
+        "团队版的外链默认多久过期，每天的备份又保留多久？",
+        "团队版外链默认过期时间团队版每天备份保留时间套餐版本:团队版相关限制:无数值补充或猜测答案的环节省略了。",
+        "团队版外链默认过期时间团队版每天备份保留时间套餐版本:团队版相关限制:无数值补充或猜测答案的环节省略了。"
+      ],
+      "rewrite": {
+        "raw": "{\"q1\":\"团队版外链默认过期时间团队版每天备份保留时间套餐版本:团队版相关限制:无数值补充或猜测答案的环节省略了。\",\"q2\":\"团队版外链默认过期时间团队版每天备份保留时间套餐版本:团队版相关限制:无数值补充或猜测答案的环节省略了。\"}",
+        "inputTokens": 110,
+        "outputTokens": 78,
+        "timeMs": 1905
+      },
+      "rankings": [
+        [
+          {
+            "id": "C07",
+            "score": 0.731974
+          },
+          {
+            "id": "C02",
+            "score": 0.715339
+          },
+          {
+            "id": "C15",
+            "score": 0.714135
+          },
+          {
+            "id": "C05",
+            "score": 0.697819
+          },
+          {
+            "id": "C08",
+            "score": 0.671084
+          },
+          {
+            "id": "C14",
+            "score": 0.671024
+          },
+          {
+            "id": "C01",
+            "score": 0.6083
+          },
+          {
+            "id": "C12",
+            "score": 0.589674
+          },
+          {
+            "id": "C06",
+            "score": 0.580003
+          }
+        ],
+        [
+          {
+            "id": "C07",
+            "score": 0.741734
+          },
+          {
+            "id": "C15",
+            "score": 0.714852
+          },
+          {
+            "id": "C02",
+            "score": 0.706262
+          }
+        ],
+        [
+          {
+            "id": "C07",
+            "score": 0.741734
+          },
+          {
+            "id": "C15",
+            "score": 0.714852
+          },
+          {
+            "id": "C02",
+            "score": 0.706262
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C07",
+            "C02",
+            "C15"
+          ],
+          "answer": "7天、无",
+          "sources": [
+            "C07",
+            "无"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    },\n    {\n        \"value\": \"无\",\n        \"source\": \"无\"\n    }\n]\n}",
+          "inputTokens": 184,
+          "outputTokens": 47,
+          "timeMs": 1786
+        },
+        "concat": {
+          "top": [
+            "C07",
+            "C02",
+            "C15"
+          ],
+          "answer": "7天、无",
+          "sources": [
+            "C07",
+            "无"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    },\n    {\n        \"value\": \"无\",\n        \"source\": \"无\"\n    }\n]\n}",
+          "inputTokens": 184,
+          "outputTokens": 47,
+          "timeMs": 2157
+        },
+        "round": {
+          "top": [
+            "C07",
+            "C02",
+            "C15"
+          ],
+          "answer": "7天、无",
+          "sources": [
+            "C07",
+            "无"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    },\n    {\n        \"value\": \"无\",\n        \"source\": \"无\"\n    }\n]\n}",
+          "inputTokens": 184,
+          "outputTokens": 47,
+          "timeMs": 1900
+        },
+        "rrf": {
+          "top": [
+            "C07",
+            "C15",
+            "C02"
+          ],
+          "answer": "7天、无",
+          "sources": [
+            "C07",
+            "无"
+          ],
+          "ok": false,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    },\n    {\n        \"value\": \"无\",\n        \"source\": \"无\"\n    }\n]\n}",
+          "inputTokens": 184,
+          "outputTokens": 47,
+          "timeMs": 2109
+        }
+      }
+    },
+    {
+      "n": 13,
+      "kind": "单条件",
+      "question": "个人版误删的文件能在回收站保留几天？",
+      "gold": [
+        "C11"
+      ],
+      "expected": "7天",
+      "queries": [
+        "个人版误删的文件能在回收站保留几天？",
+        "个人版用户误删文件后，回收站保留误删文件的天数",
+        "个人版用户在网盘中删除文件后，回收站中文件保留的天数"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"个人版用户误删文件后，回收站保留误删文件的天数\", \"q2\": \"个人版用户在网盘中删除文件后，回收站中文件保留的天数\" }",
+        "inputTokens": 105,
+        "outputTokens": 51,
+        "timeMs": 2128
+      },
+      "rankings": [
+        [
+          {
+            "id": "C11",
+            "score": 0.807952
+          },
+          {
+            "id": "C01",
+            "score": 0.800547
+          },
+          {
+            "id": "C06",
+            "score": 0.785557
+          },
+          {
+            "id": "C12",
+            "score": 0.594485
+          },
+          {
+            "id": "C08",
+            "score": 0.56355
+          },
+          {
+            "id": "C15",
+            "score": 0.56215
+          },
+          {
+            "id": "C14",
+            "score": 0.557239
+          },
+          {
+            "id": "C02",
+            "score": 0.553422
+          },
+          {
+            "id": "C05",
+            "score": 0.551928
+          }
+        ],
+        [
+          {
+            "id": "C01",
+            "score": 0.72639
+          },
+          {
+            "id": "C11",
+            "score": 0.725306
+          },
+          {
+            "id": "C06",
+            "score": 0.721914
+          }
+        ],
+        [
+          {
+            "id": "C11",
+            "score": 0.735521
+          },
+          {
+            "id": "C01",
+            "score": 0.729378
+          },
+          {
+            "id": "C06",
+            "score": 0.725295
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C11",
+            "C01",
+            "C06"
+          ],
+          "answer": "7天",
+          "sources": [
+            "C11"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 29,
+          "timeMs": 1260
+        },
+        "concat": {
+          "top": [
+            "C11",
+            "C01",
+            "C06"
+          ],
+          "answer": "7天",
+          "sources": [
+            "C11"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 29,
+          "timeMs": 1727
+        },
+        "round": {
+          "top": [
+            "C11",
+            "C01",
+            "C06"
+          ],
+          "answer": "7天",
+          "sources": [
+            "C11"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 29,
+          "timeMs": 1520
+        },
+        "rrf": {
+          "top": [
+            "C11",
+            "C01",
+            "C06"
+          ],
+          "answer": "7天",
+          "sources": [
+            "C11"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 29,
+          "timeMs": 1574
+        }
+      }
+    },
+    {
+      "n": 14,
+      "kind": "单条件",
+      "question": "团队版误删的文件能在回收站保留几天？",
+      "gold": [
+        "C01"
+      ],
+      "expected": "30天",
+      "queries": [
+        "团队版误删的文件能在回收站保留几天？",
+        "团队版用户误删文件后，回收站保留误删文件的天数",
+        "团队版套餐用户误删文件，回收站中能保留误删文件的天数"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"团队版用户误删文件后，回收站保留误删文件的天数\", \"q2\": \"团队版套餐用户误删文件，回收站中能保留误删文件的天数\" }",
+        "inputTokens": 105,
+        "outputTokens": 51,
+        "timeMs": 2166
+      },
+      "rankings": [
+        [
+          {
+            "id": "C01",
+            "score": 0.818096
+          },
+          {
+            "id": "C06",
+            "score": 0.775325
+          },
+          {
+            "id": "C11",
+            "score": 0.773009
+          },
+          {
+            "id": "C07",
+            "score": 0.581416
+          },
+          {
+            "id": "C05",
+            "score": 0.571128
+          },
+          {
+            "id": "C12",
+            "score": 0.569033
+          },
+          {
+            "id": "C02",
+            "score": 0.556816
+          },
+          {
+            "id": "C14",
+            "score": 0.549038
+          },
+          {
+            "id": "C15",
+            "score": 0.54676
+          }
+        ],
+        [
+          {
+            "id": "C01",
+            "score": 0.746149
+          },
+          {
+            "id": "C06",
+            "score": 0.713784
+          },
+          {
+            "id": "C11",
+            "score": 0.697191
+          }
+        ],
+        [
+          {
+            "id": "C01",
+            "score": 0.731673
+          },
+          {
+            "id": "C06",
+            "score": 0.696337
+          },
+          {
+            "id": "C11",
+            "score": 0.68863
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C01",
+            "C06",
+            "C11"
+          ],
+          "answer": "30天",
+          "sources": [
+            "C01"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 30,
+          "timeMs": 1218
+        },
+        "concat": {
+          "top": [
+            "C01",
+            "C06",
+            "C11"
+          ],
+          "answer": "30天",
+          "sources": [
+            "C01"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 30,
+          "timeMs": 1771
+        },
+        "round": {
+          "top": [
+            "C01",
+            "C06",
+            "C11"
+          ],
+          "answer": "30天",
+          "sources": [
+            "C01"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 30,
+          "timeMs": 1578
+        },
+        "rrf": {
+          "top": [
+            "C01",
+            "C06",
+            "C11"
+          ],
+          "answer": "30天",
+          "sources": [
+            "C01"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 30,
+          "timeMs": 1765
+        }
+      }
+    },
+    {
+      "n": 15,
+      "kind": "单条件",
+      "question": "企业版误删的文件能在回收站保留几天？",
+      "gold": [
+        "C06"
+      ],
+      "expected": "90天",
+      "queries": [
+        "企业版误删的文件能在回收站保留几天？",
+        "企业版用户误删的文件能在回收站保留几天？",
+        "企业版用户回收站误删的文件能保留几天？"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"企业版用户误删的文件能在回收站保留几天？\", \"q2\": \"企业版用户回收站误删的文件能保留几天？\" }",
+        "inputTokens": 105,
+        "outputTokens": 41,
+        "timeMs": 1943
+      },
+      "rankings": [
+        [
+          {
+            "id": "C06",
+            "score": 0.82288
+          },
+          {
+            "id": "C01",
+            "score": 0.793489
+          },
+          {
+            "id": "C11",
+            "score": 0.777171
+          },
+          {
+            "id": "C12",
+            "score": 0.605156
+          },
+          {
+            "id": "C14",
+            "score": 0.588022
+          },
+          {
+            "id": "C02",
+            "score": 0.587161
+          },
+          {
+            "id": "C05",
+            "score": 0.541346
+          },
+          {
+            "id": "C08",
+            "score": 0.536856
+          },
+          {
+            "id": "C07",
+            "score": 0.536496
+          }
+        ],
+        [
+          {
+            "id": "C06",
+            "score": 0.81339
+          },
+          {
+            "id": "C01",
+            "score": 0.785354
+          },
+          {
+            "id": "C11",
+            "score": 0.773182
+          }
+        ],
+        [
+          {
+            "id": "C06",
+            "score": 0.809933
+          },
+          {
+            "id": "C01",
+            "score": 0.781428
+          },
+          {
+            "id": "C11",
+            "score": 0.770986
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C06",
+            "C01",
+            "C11"
+          ],
+          "answer": "90天",
+          "sources": [
+            "C06"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 30,
+          "timeMs": 1369
+        },
+        "concat": {
+          "top": [
+            "C06",
+            "C01",
+            "C11"
+          ],
+          "answer": "90天",
+          "sources": [
+            "C06"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 30,
+          "timeMs": 1543
+        },
+        "round": {
+          "top": [
+            "C06",
+            "C01",
+            "C11"
+          ],
+          "answer": "90天",
+          "sources": [
+            "C06"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 30,
+          "timeMs": 1561
+        },
+        "rrf": {
+          "top": [
+            "C06",
+            "C01",
+            "C11"
+          ],
+          "answer": "90天",
+          "sources": [
+            "C06"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    }\n]\n}",
+          "inputTokens": 180,
+          "outputTokens": 30,
+          "timeMs": 1704
+        }
+      }
+    },
+    {
+      "n": 16,
+      "kind": "单条件",
+      "question": "个人版自动备份的副本能保存多久？",
+      "gold": [
+        "C08"
+      ],
+      "expected": "3天",
+      "queries": [
+        "个人版自动备份的副本能保存多久？",
+        "个人版用户自动备份副本的保留期限是什么？",
+        "个人版用户自动备份副本的保存期是多久？"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"个人版用户自动备份副本的保留期限是什么？\", \"q2\": \"个人版用户自动备份副本的保存期是多久？\" }",
+        "inputTokens": 103,
+        "outputTokens": 38,
+        "timeMs": 1869
+      },
+      "rankings": [
+        [
+          {
+            "id": "C08",
+            "score": 0.794843
+          },
+          {
+            "id": "C05",
+            "score": 0.770672
+          },
+          {
+            "id": "C14",
+            "score": 0.767038
+          },
+          {
+            "id": "C12",
+            "score": 0.59822
+          },
+          {
+            "id": "C15",
+            "score": 0.567793
+          },
+          {
+            "id": "C02",
+            "score": 0.552891
+          },
+          {
+            "id": "C11",
+            "score": 0.54834
+          },
+          {
+            "id": "C07",
+            "score": 0.542708
+          },
+          {
+            "id": "C01",
+            "score": 0.534258
+          }
+        ],
+        [
+          {
+            "id": "C08",
+            "score": 0.757179
+          },
+          {
+            "id": "C14",
+            "score": 0.738658
+          },
+          {
+            "id": "C05",
+            "score": 0.73833
+          }
+        ],
+        [
+          {
+            "id": "C08",
+            "score": 0.761233
+          },
+          {
+            "id": "C05",
+            "score": 0.738676
+          },
+          {
+            "id": "C14",
+            "score": 0.737417
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C08",
+            "C05",
+            "C14"
+          ],
+          "answer": "3天",
+          "sources": [
+            "C08"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"3天\",\n      \"source\": \"C08\"\n    }\n  ]\n}",
+          "inputTokens": 166,
+          "outputTokens": 31,
+          "timeMs": 1156
+        },
+        "concat": {
+          "top": [
+            "C08",
+            "C05",
+            "C14"
+          ],
+          "answer": "3天",
+          "sources": [
+            "C08"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"3天\",\n      \"source\": \"C08\"\n    }\n  ]\n}",
+          "inputTokens": 166,
+          "outputTokens": 31,
+          "timeMs": 1727
+        },
+        "round": {
+          "top": [
+            "C08",
+            "C05",
+            "C14"
+          ],
+          "answer": "3天",
+          "sources": [
+            "C08"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"3天\",\n      \"source\": \"C08\"\n    }\n  ]\n}",
+          "inputTokens": 166,
+          "outputTokens": 31,
+          "timeMs": 1545
+        },
+        "rrf": {
+          "top": [
+            "C08",
+            "C05",
+            "C14"
+          ],
+          "answer": "3天",
+          "sources": [
+            "C08"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"3天\",\n      \"source\": \"C08\"\n    }\n  ]\n}",
+          "inputTokens": 166,
+          "outputTokens": 31,
+          "timeMs": 1689
+        }
+      }
+    },
+    {
+      "n": 17,
+      "kind": "单条件",
+      "question": "团队版自动备份的副本能保存多久？",
+      "gold": [
+        "C05"
+      ],
+      "expected": "14天",
+      "queries": [
+        "团队版自动备份的副本能保存多久？",
+        "团队版用户自动备份的副本保存期限是什么？",
+        "团队版用户自动备份的副本能保存多久？"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"团队版用户自动备份的副本保存期限是什么？\", \"q2\": \"团队版用户自动备份的副本能保存多久？\" }",
+        "inputTokens": 103,
+        "outputTokens": 37,
+        "timeMs": 1855
+      },
+      "rankings": [
+        [
+          {
+            "id": "C05",
+            "score": 0.795027
+          },
+          {
+            "id": "C08",
+            "score": 0.771509
+          },
+          {
+            "id": "C14",
+            "score": 0.764539
+          },
+          {
+            "id": "C12",
+            "score": 0.587413
+          },
+          {
+            "id": "C07",
+            "score": 0.581866
+          },
+          {
+            "id": "C01",
+            "score": 0.56573
+          },
+          {
+            "id": "C02",
+            "score": 0.564183
+          },
+          {
+            "id": "C15",
+            "score": 0.55922
+          },
+          {
+            "id": "C06",
+            "score": 0.530714
+          }
+        ],
+        [
+          {
+            "id": "C05",
+            "score": 0.743842
+          },
+          {
+            "id": "C08",
+            "score": 0.719465
+          },
+          {
+            "id": "C14",
+            "score": 0.716047
+          }
+        ],
+        [
+          {
+            "id": "C05",
+            "score": 0.791617
+          },
+          {
+            "id": "C08",
+            "score": 0.774179
+          },
+          {
+            "id": "C14",
+            "score": 0.761873
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C05",
+            "C08",
+            "C14"
+          ],
+          "answer": "14天",
+          "sources": [
+            "C05"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"14天\",\n        \"source\": \"C05\"\n    }\n]\n}",
+          "inputTokens": 166,
+          "outputTokens": 30,
+          "timeMs": 1225
+        },
+        "concat": {
+          "top": [
+            "C05",
+            "C08",
+            "C14"
+          ],
+          "answer": "14天",
+          "sources": [
+            "C05"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"14天\",\n        \"source\": \"C05\"\n    }\n]\n}",
+          "inputTokens": 166,
+          "outputTokens": 30,
+          "timeMs": 1570
+        },
+        "round": {
+          "top": [
+            "C05",
+            "C08",
+            "C14"
+          ],
+          "answer": "14天",
+          "sources": [
+            "C05"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"14天\",\n        \"source\": \"C05\"\n    }\n]\n}",
+          "inputTokens": 166,
+          "outputTokens": 30,
+          "timeMs": 1523
+        },
+        "rrf": {
+          "top": [
+            "C05",
+            "C08",
+            "C14"
+          ],
+          "answer": "14天",
+          "sources": [
+            "C05"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"14天\",\n        \"source\": \"C05\"\n    }\n]\n}",
+          "inputTokens": 166,
+          "outputTokens": 30,
+          "timeMs": 1769
+        }
+      }
+    },
+    {
+      "n": 18,
+      "kind": "单条件",
+      "question": "企业版自动备份的副本能保存多久？",
+      "gold": [
+        "C14"
+      ],
+      "expected": "60天",
+      "queries": [
+        "企业版自动备份的副本能保存多久？",
+        "企业版用户自动备份的副本能保存多久",
+        "企业版用户自动备份的副本能保存多久，包括套餐版本和相关限制"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"企业版用户自动备份的副本能保存多久\", \"q2\": \"企业版用户自动备份的副本能保存多久，包括套餐版本和相关限制\" }",
+        "inputTokens": 103,
+        "outputTokens": 42,
+        "timeMs": 1976
+      },
+      "rankings": [
+        [
+          {
+            "id": "C14",
+            "score": 0.801573
+          },
+          {
+            "id": "C08",
+            "score": 0.767097
+          },
+          {
+            "id": "C05",
+            "score": 0.760583
+          },
+          {
+            "id": "C12",
+            "score": 0.616803
+          },
+          {
+            "id": "C02",
+            "score": 0.590139
+          },
+          {
+            "id": "C06",
+            "score": 0.583279
+          },
+          {
+            "id": "C01",
+            "score": 0.547617
+          },
+          {
+            "id": "C15",
+            "score": 0.540632
+          },
+          {
+            "id": "C11",
+            "score": 0.536981
+          }
+        ],
+        [
+          {
+            "id": "C14",
+            "score": 0.788321
+          },
+          {
+            "id": "C08",
+            "score": 0.766753
+          },
+          {
+            "id": "C05",
+            "score": 0.756192
+          }
+        ],
+        [
+          {
+            "id": "C14",
+            "score": 0.782198
+          },
+          {
+            "id": "C08",
+            "score": 0.764275
+          },
+          {
+            "id": "C05",
+            "score": 0.756262
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C14",
+            "C08",
+            "C05"
+          ],
+          "answer": "60天",
+          "sources": [
+            "C14"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"60天\",\n        \"source\": \"C14\"\n    }\n]\n}",
+          "inputTokens": 166,
+          "outputTokens": 30,
+          "timeMs": 1281
+        },
+        "concat": {
+          "top": [
+            "C14",
+            "C08",
+            "C05"
+          ],
+          "answer": "60天",
+          "sources": [
+            "C14"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"60天\",\n        \"source\": \"C14\"\n    }\n]\n}",
+          "inputTokens": 166,
+          "outputTokens": 30,
+          "timeMs": 1758
+        },
+        "round": {
+          "top": [
+            "C14",
+            "C08",
+            "C05"
+          ],
+          "answer": "60天",
+          "sources": [
+            "C14"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"60天\",\n        \"source\": \"C14\"\n    }\n]\n}",
+          "inputTokens": 166,
+          "outputTokens": 30,
+          "timeMs": 1594
+        },
+        "rrf": {
+          "top": [
+            "C14",
+            "C08",
+            "C05"
+          ],
+          "answer": "60天",
+          "sources": [
+            "C14"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"60天\",\n        \"source\": \"C14\"\n    }\n]\n}",
+          "inputTokens": 166,
+          "outputTokens": 30,
+          "timeMs": 1735
+        }
+      }
+    },
+    {
+      "n": 19,
+      "kind": "单条件",
+      "question": "个人版上传一个文件最大多少GB？",
+      "gold": [
+        "C04"
+      ],
+      "expected": "2GB",
+      "queries": [
+        "个人版上传一个文件最大多少GB？",
+        "个人版用户上传文件大小限制是多少？",
+        "个人版套餐下，上传文件的最大容量是多少GB？"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"个人版用户上传文件大小限制是多少？\", \"q2\": \"个人版套餐下，上传文件的最大容量是多少GB？\" }",
+        "inputTokens": 102,
+        "outputTokens": 36,
+        "timeMs": 1916
+      },
+      "rankings": [
+        [
+          {
+            "id": "C04",
+            "score": 0.718451
+          },
+          {
+            "id": "C13",
+            "score": 0.683512
+          },
+          {
+            "id": "C10",
+            "score": 0.674873
+          },
+          {
+            "id": "C12",
+            "score": 0.473858
+          },
+          {
+            "id": "C08",
+            "score": 0.461042
+          },
+          {
+            "id": "C09",
+            "score": 0.457961
+          },
+          {
+            "id": "C05",
+            "score": 0.448719
+          },
+          {
+            "id": "C14",
+            "score": 0.442909
+          },
+          {
+            "id": "C15",
+            "score": 0.440236
+          }
+        ],
+        [
+          {
+            "id": "C04",
+            "score": 0.80308
+          },
+          {
+            "id": "C10",
+            "score": 0.771852
+          },
+          {
+            "id": "C13",
+            "score": 0.762388
+          }
+        ],
+        [
+          {
+            "id": "C04",
+            "score": 0.690882
+          },
+          {
+            "id": "C13",
+            "score": 0.663751
+          },
+          {
+            "id": "C10",
+            "score": 0.66314
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C04",
+            "C13",
+            "C10"
+          ],
+          "answer": "2GB",
+          "sources": [
+            "C04"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"2GB\",\n      \"source\": \"C04\"\n    }\n  ]\n}",
+          "inputTokens": 163,
+          "outputTokens": 31,
+          "timeMs": 1299
+        },
+        "concat": {
+          "top": [
+            "C04",
+            "C13",
+            "C10"
+          ],
+          "answer": "2GB",
+          "sources": [
+            "C04"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"2GB\",\n      \"source\": \"C04\"\n    }\n  ]\n}",
+          "inputTokens": 163,
+          "outputTokens": 31,
+          "timeMs": 1693
+        },
+        "round": {
+          "top": [
+            "C04",
+            "C13",
+            "C10"
+          ],
+          "answer": "2GB",
+          "sources": [
+            "C04"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"2GB\",\n      \"source\": \"C04\"\n    }\n  ]\n}",
+          "inputTokens": 163,
+          "outputTokens": 31,
+          "timeMs": 1537
+        },
+        "rrf": {
+          "top": [
+            "C04",
+            "C13",
+            "C10"
+          ],
+          "answer": "2GB",
+          "sources": [
+            "C04"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"2GB\",\n      \"source\": \"C04\"\n    }\n  ]\n}",
+          "inputTokens": 163,
+          "outputTokens": 31,
+          "timeMs": 1735
+        }
+      }
+    },
+    {
+      "n": 20,
+      "kind": "单条件",
+      "question": "团队版上传一个文件最大多少GB？",
+      "gold": [
+        "C13"
+      ],
+      "expected": "20GB",
+      "queries": [
+        "团队版上传一个文件最大多少GB？",
+        "团队版套餐文件上传限制是多少？",
+        "团队版套餐中上传文件的最大大小限制是多少GB？"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"团队版套餐文件上传限制是多少？\", \"q2\": \"团队版套餐中上传文件的最大大小限制是多少GB？\" }",
+        "inputTokens": 102,
+        "outputTokens": 35,
+        "timeMs": 1840
+      },
+      "rankings": [
+        [
+          {
+            "id": "C13",
+            "score": 0.728091
+          },
+          {
+            "id": "C10",
+            "score": 0.663301
+          },
+          {
+            "id": "C04",
+            "score": 0.655823
+          },
+          {
+            "id": "C05",
+            "score": 0.477344
+          },
+          {
+            "id": "C07",
+            "score": 0.462269
+          },
+          {
+            "id": "C12",
+            "score": 0.446529
+          },
+          {
+            "id": "C14",
+            "score": 0.439187
+          },
+          {
+            "id": "C02",
+            "score": 0.437627
+          },
+          {
+            "id": "C15",
+            "score": 0.431331
+          }
+        ],
+        [
+          {
+            "id": "C13",
+            "score": 0.701071
+          },
+          {
+            "id": "C10",
+            "score": 0.655873
+          },
+          {
+            "id": "C04",
+            "score": 0.643979
+          }
+        ],
+        [
+          {
+            "id": "C13",
+            "score": 0.775799
+          },
+          {
+            "id": "C10",
+            "score": 0.734121
+          },
+          {
+            "id": "C04",
+            "score": 0.728628
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C13",
+            "C10",
+            "C04"
+          ],
+          "answer": "20GB",
+          "sources": [
+            "C13"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"20GB\",\n      \"source\": \"C13\"\n    }\n  ]\n}",
+          "inputTokens": 163,
+          "outputTokens": 32,
+          "timeMs": 1211
+        },
+        "concat": {
+          "top": [
+            "C13",
+            "C10",
+            "C04"
+          ],
+          "answer": "20GB",
+          "sources": [
+            "C13"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"20GB\",\n      \"source\": \"C13\"\n    }\n  ]\n}",
+          "inputTokens": 163,
+          "outputTokens": 32,
+          "timeMs": 1685
+        },
+        "round": {
+          "top": [
+            "C13",
+            "C10",
+            "C04"
+          ],
+          "answer": "20GB",
+          "sources": [
+            "C13"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"20GB\",\n      \"source\": \"C13\"\n    }\n  ]\n}",
+          "inputTokens": 163,
+          "outputTokens": 32,
+          "timeMs": 1538
+        },
+        "rrf": {
+          "top": [
+            "C13",
+            "C10",
+            "C04"
+          ],
+          "answer": "20GB",
+          "sources": [
+            "C13"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"20GB\",\n      \"source\": \"C13\"\n    }\n  ]\n}",
+          "inputTokens": 163,
+          "outputTokens": 32,
+          "timeMs": 1673
+        }
+      }
+    },
+    {
+      "n": 21,
+      "kind": "单条件",
+      "question": "企业版上传一个文件最大多少GB？",
+      "gold": [
+        "C10"
+      ],
+      "expected": "100GB",
+      "queries": [
+        "企业版上传一个文件最大多少GB？",
+        "企业版企业版上传一个文件最大多少GB",
+        "系统版系统版上传一个文件最大多少GB"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"企业版企业版上传一个文件最大多少GB\", \"q2\": \"系统版系统版上传一个文件最大多少GB\" }",
+        "inputTokens": 102,
+        "outputTokens": 35,
+        "timeMs": 1775
+      },
+      "rankings": [
+        [
+          {
+            "id": "C10",
+            "score": 0.731097
+          },
+          {
+            "id": "C13",
+            "score": 0.674555
+          },
+          {
+            "id": "C04",
+            "score": 0.665253
+          },
+          {
+            "id": "C12",
+            "score": 0.496079
+          },
+          {
+            "id": "C14",
+            "score": 0.493648
+          },
+          {
+            "id": "C02",
+            "score": 0.469135
+          },
+          {
+            "id": "C05",
+            "score": 0.442165
+          },
+          {
+            "id": "C08",
+            "score": 0.429908
+          },
+          {
+            "id": "C09",
+            "score": 0.413526
+          }
+        ],
+        [
+          {
+            "id": "C10",
+            "score": 0.736748
+          },
+          {
+            "id": "C13",
+            "score": 0.665989
+          },
+          {
+            "id": "C04",
+            "score": 0.651231
+          }
+        ],
+        [
+          {
+            "id": "C10",
+            "score": 0.694156
+          },
+          {
+            "id": "C13",
+            "score": 0.687601
+          },
+          {
+            "id": "C04",
+            "score": 0.686661
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C10",
+            "C13",
+            "C04"
+          ],
+          "answer": "100GB",
+          "sources": [
+            "C10"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"100GB\",\n      \"source\": \"C10\"\n    }\n  ]\n}",
+          "inputTokens": 163,
+          "outputTokens": 33,
+          "timeMs": 1331
+        },
+        "concat": {
+          "top": [
+            "C10",
+            "C13",
+            "C04"
+          ],
+          "answer": "100GB",
+          "sources": [
+            "C10"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"100GB\",\n      \"source\": \"C10\"\n    }\n  ]\n}",
+          "inputTokens": 163,
+          "outputTokens": 33,
+          "timeMs": 1623
+        },
+        "round": {
+          "top": [
+            "C10",
+            "C13",
+            "C04"
+          ],
+          "answer": "100GB",
+          "sources": [
+            "C10"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"100GB\",\n      \"source\": \"C10\"\n    }\n  ]\n}",
+          "inputTokens": 163,
+          "outputTokens": 33,
+          "timeMs": 1574
+        },
+        "rrf": {
+          "top": [
+            "C10",
+            "C13",
+            "C04"
+          ],
+          "answer": "100GB",
+          "sources": [
+            "C10"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"100GB\",\n      \"source\": \"C10\"\n    }\n  ]\n}",
+          "inputTokens": 163,
+          "outputTokens": 33,
+          "timeMs": 1718
+        }
+      }
+    },
+    {
+      "n": 22,
+      "kind": "单条件",
+      "question": "个人版对外分享的链接默认几天失效？",
+      "gold": [
+        "C15"
+      ],
+      "expected": "1天",
+      "queries": [
+        "个人版对外分享的链接默认几天失效？",
+        "个人版用户对外分享的链接默认失效天数是什么？",
+        "个人版套餐用户分享的链接默认失效天数是多少？"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"个人版用户对外分享的链接默认失效天数是什么？\", \"q2\": \"个人版套餐用户分享的链接默认失效天数是多少？\" }",
+        "inputTokens": 103,
+        "outputTokens": 41,
+        "timeMs": 1945
+      },
+      "rankings": [
+        [
+          {
+            "id": "C15",
+            "score": 0.793192
+          },
+          {
+            "id": "C07",
+            "score": 0.774602
+          },
+          {
+            "id": "C02",
+            "score": 0.764196
+          },
+          {
+            "id": "C08",
+            "score": 0.586921
+          },
+          {
+            "id": "C05",
+            "score": 0.571729
+          },
+          {
+            "id": "C11",
+            "score": 0.549688
+          },
+          {
+            "id": "C01",
+            "score": 0.547027
+          },
+          {
+            "id": "C03",
+            "score": 0.545995
+          },
+          {
+            "id": "C14",
+            "score": 0.542117
+          }
+        ],
+        [
+          {
+            "id": "C15",
+            "score": 0.745429
+          },
+          {
+            "id": "C07",
+            "score": 0.718815
+          },
+          {
+            "id": "C02",
+            "score": 0.717507
+          }
+        ],
+        [
+          {
+            "id": "C15",
+            "score": 0.710011
+          },
+          {
+            "id": "C07",
+            "score": 0.692497
+          },
+          {
+            "id": "C02",
+            "score": 0.685119
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C15",
+            "C07",
+            "C02"
+          ],
+          "answer": "1天",
+          "sources": [
+            "C15"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"1天\",\n        \"source\": \"C15\"\n    }\n]\n}",
+          "inputTokens": 177,
+          "outputTokens": 29,
+          "timeMs": 1216
+        },
+        "concat": {
+          "top": [
+            "C15",
+            "C07",
+            "C02"
+          ],
+          "answer": "1天",
+          "sources": [
+            "C15"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"1天\",\n        \"source\": \"C15\"\n    }\n]\n}",
+          "inputTokens": 177,
+          "outputTokens": 29,
+          "timeMs": 1667
+        },
+        "round": {
+          "top": [
+            "C15",
+            "C07",
+            "C02"
+          ],
+          "answer": "1天",
+          "sources": [
+            "C15"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"1天\",\n        \"source\": \"C15\"\n    }\n]\n}",
+          "inputTokens": 177,
+          "outputTokens": 29,
+          "timeMs": 1516
+        },
+        "rrf": {
+          "top": [
+            "C15",
+            "C07",
+            "C02"
+          ],
+          "answer": "1天",
+          "sources": [
+            "C15"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"1天\",\n        \"source\": \"C15\"\n    }\n]\n}",
+          "inputTokens": 177,
+          "outputTokens": 29,
+          "timeMs": 1617
+        }
+      }
+    },
+    {
+      "n": 23,
+      "kind": "单条件",
+      "question": "团队版对外分享的链接默认几天失效？",
+      "gold": [
+        "C07"
+      ],
+      "expected": "7天",
+      "queries": [
+        "团队版对外分享的链接默认几天失效？",
+        "团队版对外分享的链接默认多久失效",
+        "团队版分享给外部的链接默认多久过期"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"团队版对外分享的链接默认多久失效\", \"q2\": \"团队版分享给外部的链接默认多久过期\" }",
+        "inputTokens": 103,
+        "outputTokens": 35,
+        "timeMs": 1809
+      },
+      "rankings": [
+        [
+          {
+            "id": "C07",
+            "score": 0.793051
+          },
+          {
+            "id": "C15",
+            "score": 0.764091
+          },
+          {
+            "id": "C02",
+            "score": 0.755534
+          },
+          {
+            "id": "C05",
+            "score": 0.575871
+          },
+          {
+            "id": "C01",
+            "score": 0.561803
+          },
+          {
+            "id": "C08",
+            "score": 0.547577
+          },
+          {
+            "id": "C14",
+            "score": 0.524123
+          },
+          {
+            "id": "C11",
+            "score": 0.518189
+          },
+          {
+            "id": "C06",
+            "score": 0.517997
+          }
+        ],
+        [
+          {
+            "id": "C07",
+            "score": 0.788979
+          },
+          {
+            "id": "C15",
+            "score": 0.763947
+          },
+          {
+            "id": "C02",
+            "score": 0.756528
+          }
+        ],
+        [
+          {
+            "id": "C07",
+            "score": 0.794075
+          },
+          {
+            "id": "C02",
+            "score": 0.777053
+          },
+          {
+            "id": "C15",
+            "score": 0.771845
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C07",
+            "C15",
+            "C02"
+          ],
+          "answer": "7天",
+          "sources": [
+            "C07"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    }\n]\n}",
+          "inputTokens": 177,
+          "outputTokens": 29,
+          "timeMs": 1293
+        },
+        "concat": {
+          "top": [
+            "C07",
+            "C15",
+            "C02"
+          ],
+          "answer": "7天",
+          "sources": [
+            "C07"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    }\n]\n}",
+          "inputTokens": 177,
+          "outputTokens": 29,
+          "timeMs": 1797
+        },
+        "round": {
+          "top": [
+            "C07",
+            "C15",
+            "C02"
+          ],
+          "answer": "7天",
+          "sources": [
+            "C07"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    }\n]\n}",
+          "inputTokens": 177,
+          "outputTokens": 29,
+          "timeMs": 1510
+        },
+        "rrf": {
+          "top": [
+            "C07",
+            "C15",
+            "C02"
+          ],
+          "answer": "7天",
+          "sources": [
+            "C07"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    }\n]\n}",
+          "inputTokens": 177,
+          "outputTokens": 29,
+          "timeMs": 1843
+        }
+      }
+    },
+    {
+      "n": 24,
+      "kind": "单条件",
+      "question": "企业版对外分享的链接默认几天失效？",
+      "gold": [
+        "C02"
+      ],
+      "expected": "30天",
+      "queries": [
+        "企业版对外分享的链接默认几天失效？",
+        "企业版对外分享的链接默认多久失效",
+        "企业版外链默认多久过期"
+      ],
+      "rewrite": {
+        "raw": "{ \"q1\": \"企业版对外分享的链接默认多久失效\", \"q2\": \"企业版外链默认多久过期\" }",
+        "inputTokens": 103,
+        "outputTokens": 32,
+        "timeMs": 1619
+      },
+      "rankings": [
+        [
+          {
+            "id": "C02",
+            "score": 0.797098
+          },
+          {
+            "id": "C07",
+            "score": 0.758672
+          },
+          {
+            "id": "C15",
+            "score": 0.75798
+          },
+          {
+            "id": "C14",
+            "score": 0.575683
+          },
+          {
+            "id": "C06",
+            "score": 0.56952
+          },
+          {
+            "id": "C05",
+            "score": 0.558719
+          },
+          {
+            "id": "C08",
+            "score": 0.556924
+          },
+          {
+            "id": "C01",
+            "score": 0.543849
+          },
+          {
+            "id": "C03",
+            "score": 0.526219
+          }
+        ],
+        [
+          {
+            "id": "C02",
+            "score": 0.791913
+          },
+          {
+            "id": "C15",
+            "score": 0.751993
+          },
+          {
+            "id": "C07",
+            "score": 0.747459
+          }
+        ],
+        [
+          {
+            "id": "C02",
+            "score": 0.736498
+          },
+          {
+            "id": "C15",
+            "score": 0.6712
+          },
+          {
+            "id": "C07",
+            "score": 0.670221
+          }
+        ]
+      ],
+      "results": {
+        "single": {
+          "top": [
+            "C02",
+            "C07",
+            "C15"
+          ],
+          "answer": "30天",
+          "sources": [
+            "C02"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+          "inputTokens": 177,
+          "outputTokens": 30,
+          "timeMs": 1360
+        },
+        "concat": {
+          "top": [
+            "C02",
+            "C07",
+            "C15"
+          ],
+          "answer": "30天",
+          "sources": [
+            "C02"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+          "inputTokens": 177,
+          "outputTokens": 30,
+          "timeMs": 1308
+        },
+        "round": {
+          "top": [
+            "C02",
+            "C07",
+            "C15"
+          ],
+          "answer": "30天",
+          "sources": [
+            "C02"
+          ],
+          "ok": true,
+          "raw": "{\n\"items\": [\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+          "inputTokens": 177,
+          "outputTokens": 30,
+          "timeMs": 1175
+        },
+        "rrf": {
+          "top": [
+            "C02",
+            "C15",
+            "C07"
+          ],
+          "answer": "30天",
+          "sources": [
+            "C02"
+          ],
+          "ok": true,
+          "raw": "{\n  \"items\": [\n    {\n      \"value\": \"30天\",\n      \"source\": \"C02\"\n    }\n  ]\n}",
+          "inputTokens": 177,
+          "outputTokens": 32,
+          "timeMs": 1299
+        }
+      }
+    }
+  ]
+}

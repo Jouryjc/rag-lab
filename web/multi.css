@@ -1,0 +1,481 @@
+/* 两期实验共用入口，第二期其他样式限定在 mq 命名空间。 */
+.mq-heading,
+.mq-switch,
+.mq-controls,
+.mq-picker,
+.mq-picker button,
+.mq-chips,
+.mq-legend,
+.mq-legend span,
+.mq-flow,
+.mq-sent,
+.mq-notes,
+.mq-notes div {
+  display: flex;
+  align-items: center;
+}
+.mq-heading {
+  gap: 20px;
+}
+.mq-switch {
+  color: #36617a;
+  font-weight: 600;
+  font-size: 13px;
+  gap: 4px;
+  padding: 5px 0;
+  white-space: nowrap;
+}
+.mq-switch:hover {
+  text-decoration: underline;
+}
+.mq-controls {
+  padding: 14px 22px;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.mq-picker {
+  gap: 8px;
+}
+.mq-picker button[data-mq-panel] {
+  font-size: 15px;
+  font-weight: 600;
+  gap: 8px;
+  min-height: 36px;
+}
+.mq-picker .icon {
+  border: 1px solid var(--line);
+}
+.mq-modes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #eff3f6;
+  padding: 4px;
+  border-radius: 11px;
+  gap: 2px;
+}
+.mq-modes button {
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 18px;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.mq-modes button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 4px #12354d20;
+  color: var(--accent);
+}
+.mq-grid {
+  display: grid;
+  grid-template-columns: 1.33fr 1fr;
+  gap: 16px;
+}
+.mq-grid .panel {
+  padding: 21px 23px;
+}
+.mq-grid h2 b {
+  color: var(--accent);
+  font: 600 14px var(--mono);
+  letter-spacing: 0;
+}
+.mq-caption {
+  color: var(--quiet);
+  font-size: 13px;
+}
+.mq-lane {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 12px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.mq-query {
+  text-align: center;
+  color: #226292;
+  font-size: 12px;
+  background: #eaf4fe;
+  min-width: 54px;
+  padding: 3px 6px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+.mq-lane:nth-child(3) .mq-query {
+  color: #624d91;
+  background: #f2edff;
+}
+.mq-lane:nth-child(4) .mq-query {
+  color: #076e73;
+  background: #e3f5f6;
+}
+.mq-lane .mq-chips {
+  grid-column: 2;
+}
+.mq-chips {
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.mq-id {
+  position: relative;
+  border: 1px solid #dae4ed;
+  background: #f6f8fb;
+  color: #435872;
+  border-radius: 7px;
+  height: 31px;
+  min-width: 54px;
+  font: 600 14px var(--mono);
+}
+.mq-id.mq-kept {
+  color: #076a58;
+  background: var(--mint);
+  border-color: #aee2d6;
+}
+.mq-id.mq-target::after,
+.mq-legend span:first-child::before {
+  content: "";
+  display: block;
+  height: 7px;
+  width: 7px;
+  background: #d38810;
+  transform: rotate(45deg);
+}
+.mq-id.mq-target::after {
+  position: absolute;
+  top: -2px;
+  right: -1px;
+  box-shadow: 0 0 0 1.5px white;
+}
+.mq-id:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.mq-legend {
+  gap: 18px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.mq-legend span {
+  gap: 7px;
+}
+.mq-legend span:nth-child(2)::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: var(--mint);
+  border: 1px solid #76c7b2;
+  border-radius: 3px;
+}
+.mq-merge p {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--quiet);
+}
+.mq-flow {
+  gap: 8px;
+  font-weight: 600;
+  margin: 14px 0 10px;
+}
+.mq-flow svg {
+  color: var(--muted);
+}
+.mq-flow strong {
+  color: var(--accent);
+}
+.mq-grid .mq-answer {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+.mq-sent {
+  gap: 14px;
+  padding: 19px 0 24px;
+  margin-bottom: 23px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  font-size: 14px;
+}
+.mq-sent .mq-id {
+  min-width: 65px;
+  height: 38px;
+  font-size: 16px;
+}
+.mq-readings {
+  display: grid;
+  gap: 10px;
+  margin-top: 17px;
+}
+.mq-reading {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5px;
+  padding: 13px 16px;
+  background: #f4f7fa;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.mq-reading h3 {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--quiet);
+  grid-column: 1 / -1;
+}
+.mq-reading strong {
+  font-size: 19px;
+}
+.mq-reading .mq-chips {
+  max-width: 115px;
+  justify-content: end;
+}
+.mq-compare {
+  margin-top: 20px;
+}
+.mq-notes,
+.mq-notes div {
+  gap: 18px;
+  color: var(--quiet);
+  font-size: 13px;
+  justify-content: space-between;
+}
+.mq-notes {
+  margin-top: 18px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.mq-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+  margin: 9px 0 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.mq-table th {
+  background: #f5f8fa;
+  color: var(--quiet);
+  font-weight: 600;
+}
+.mq-table td,
+.mq-table th {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 4px;
+  overflow-wrap: anywhere;
+}
+.mq-table td:first-child {
+  white-space: nowrap;
+}
+
+@media (min-width: 1100px) {
+  .mq-lane:has(.mq-id:nth-child(3):last-child) {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    padding: 18px 0;
+  }
+  .mq-lane:has(.mq-id:nth-child(3):last-child) .mq-chips {
+    grid-column: 3;
+  }
+}
+@media (max-width: 980px) {
+  .mq-grid {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 12px;
+  }
+  .mq-grid .panel,
+  .mq-controls {
+    padding: 16px;
+  }
+  .mq-modes button {
+    padding: 8px 14px;
+  }
+  .mq-heading {
+    gap: 12px;
+  }
+}
+@media (max-width: 790px) {
+  .mq-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .mq-grid {
+    grid-template-columns: 1fr;
+  }
+  .mq-grid .mq-answer {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .mq-modes button {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+  .mq-picker button[data-mq-panel] {
+    font-size: 14px;
+  }
+  .mq-lane {
+    padding: 9px 0;
+  }
+  .mq-readings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mq-reading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .mq-reading .mq-chips {
+    justify-content: start;
+  }
+  .mq-sent {
+    margin-bottom: 10px;
+    padding: 10px 0 13px;
+  }
+}
+@media (max-width: 650px) {
+  .mq-heading + p {
+    margin-top: 1px;
+  }
+  .mq .title {
+    margin: 14px 0 10px;
+  }
+  .mq .title > .btn {
+    padding: 0 8px;
+  }
+  .mq .title > .btn span {
+    display: none;
+  }
+  .mq-grid {
+    gap: 9px;
+  }
+  .mq-grid .panel,
+  .mq-controls {
+    padding: 12px 14px;
+    border-radius: 12px;
+  }
+  .mq-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+    margin: 0 0 9px;
+    padding: 8px 10px 10px;
+  }
+  .mq-picker {
+    justify-content: space-between;
+  }
+  .mq-modes button {
+    padding: 7px 0;
+  }
+  .mq-grid h2 {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .mq-grid h2 b {
+    font-size: 13px;
+  }
+  .mq-caption,
+  .mq-grid .link {
+    font-size: 12px;
+  }
+  .mq-lane {
+    font-size: 14px;
+    gap: 5px 9px;
+    padding: 8px 0;
+  }
+  .mq-query {
+    min-width: 46px;
+    padding: 2px 4px;
+  }
+  .mq-chips {
+    gap: 6px;
+  }
+  .mq-legend {
+    gap: 12px;
+    margin-top: 9px;
+  }
+  .mq-merge p {
+    margin-top: 6px;
+    font-size: 13px;
+  }
+  .mq-flow {
+    font-size: 13px;
+    gap: 6px;
+    margin: 6px 0 8px;
+  }
+  .mq-id {
+    min-width: 45px;
+    height: 28px;
+    font-size: 13px;
+  }
+  .mq-sent .mq-id {
+    min-width: 55px;
+    height: 31px;
+    font-size: 14px;
+  }
+  .mq-readings {
+    margin-top: 8px;
+    gap: 8px;
+  }
+  .mq-reading {
+    padding: 9px 10px;
+  }
+  .mq-reading strong {
+    font-size: 16px;
+  }
+  .mq-answer .tip {
+    padding: 10px;
+    margin-top: 9px;
+  }
+  .mq-compare {
+    margin-top: 11px;
+  }
+  .mq-table {
+    font-size: 12px;
+  }
+  .mq-table td,
+  .mq-table th {
+    padding: 8px 2px;
+  }
+  .mq-table .mq-id {
+    min-width: 39px;
+    font-size: 12px;
+  }
+}
+@media (min-width: 375px) and (max-width: 650px) {
+  .mq-lane:nth-child(n + 3) {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .mq-lane:nth-child(n + 3) .mq-chips {
+    grid-column: 3;
+    gap: 5px;
+  }
+  .mq-lane:nth-child(n + 3) .mq-id {
+    min-width: 40px;
+  }
+}
+@media (max-width: 370px) {
+  .mq-grid .panel {
+    padding: 10px;
+  }
+  .mq-legend {
+    gap: 9px;
+  }
+  .mq-modes button {
+    font-size: 12px;
+  }
+  .mq-flow {
+    gap: 4px;
+  }
+  .mq-reading {
+    padding: 8px;
+  }
+  .mq-reading strong {
+    font-size: 15px;
+  }
+}

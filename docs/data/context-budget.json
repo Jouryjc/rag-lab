@@ -1,0 +1,522 @@
+{
+  "4": [
+    {
+      "n": 1,
+      "top": [
+        "C13",
+        "C07",
+        "C02",
+        "C10"
+      ],
+      "answer": "20GB、7天",
+      "sources": [
+        "C13",
+        "C07"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"20GB\",\n        \"source\": \"C13\"\n    },\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    }\n]\n}",
+      "inputTokens": 207,
+      "outputTokens": 51,
+      "timeMs": 1185
+    },
+    {
+      "n": 2,
+      "top": [
+        "C15",
+        "C07",
+        "C02",
+        "C04"
+      ],
+      "answer": "2GB、1天",
+      "sources": [
+        "C04",
+        "C15"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"2GB\",\n        \"source\": \"C04\"\n    },\n    {\n        \"value\": \"1天\",\n        \"source\": \"C15\"\n    }\n]\n}",
+      "inputTokens": 206,
+      "outputTokens": 50,
+      "timeMs": 1044
+    },
+    {
+      "n": 3,
+      "top": [
+        "C02",
+        "C15",
+        "C10",
+        "C07"
+      ],
+      "answer": "100GB、30天",
+      "sources": [
+        "C10",
+        "C02"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"100GB\",\n        \"source\": \"C10\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+      "inputTokens": 209,
+      "outputTokens": 53,
+      "timeMs": 1153
+    },
+    {
+      "n": 4,
+      "top": [
+        "C11",
+        "C01",
+        "C06",
+        "C08"
+      ],
+      "answer": "7天、3天",
+      "sources": [
+        "C11",
+        "C08"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    },\n    {\n        \"value\": \"3天\",\n        \"source\": \"C08\"\n    }\n]\n}",
+      "inputTokens": 209,
+      "outputTokens": 50,
+      "timeMs": 1154
+    },
+    {
+      "n": 5,
+      "top": [
+        "C05",
+        "C01",
+        "C14",
+        "C08"
+      ],
+      "answer": "30天、14天",
+      "sources": [
+        "C01",
+        "C05"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    },\n    {\n        \"value\": \"14天\",\n        \"source\": \"C05\"\n    }\n]\n}",
+      "inputTokens": 199,
+      "outputTokens": 52,
+      "timeMs": 1143
+    },
+    {
+      "n": 6,
+      "top": [
+        "C06",
+        "C01",
+        "C11",
+        "C14"
+      ],
+      "answer": "90天、60天",
+      "sources": [
+        "C06",
+        "C14"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    },\n    {\n        \"value\": \"60天\",\n        \"source\": \"C14\"\n    }\n]\n}",
+      "inputTokens": 208,
+      "outputTokens": 52,
+      "timeMs": 1069
+    },
+    {
+      "n": 7,
+      "top": [
+        "C01",
+        "C13",
+        "C06",
+        "C11"
+      ],
+      "answer": "20GB、30天",
+      "sources": [
+        "C13",
+        "C01"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"20GB\",\n        \"source\": \"C13\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C01\"\n    }\n]\n}",
+      "inputTokens": 208,
+      "outputTokens": 52,
+      "timeMs": 1164
+    },
+    {
+      "n": 8,
+      "top": [
+        "C06",
+        "C01",
+        "C11",
+        "C10"
+      ],
+      "answer": "100GB、90天",
+      "sources": [
+        "C10",
+        "C06"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"100GB\",\n        \"source\": \"C10\"\n    },\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    }\n]\n}",
+      "inputTokens": 208,
+      "outputTokens": 53,
+      "timeMs": 1120
+    },
+    {
+      "n": 9,
+      "top": [
+        "C04",
+        "C11",
+        "C10",
+        "C01"
+      ],
+      "answer": "7天、2GB",
+      "sources": [
+        "C11",
+        "C04"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    },\n    {\n        \"value\": \"2GB\",\n        \"source\": \"C04\"\n    }\n]\n}",
+      "inputTokens": 199,
+      "outputTokens": 50,
+      "timeMs": 1124
+    },
+    {
+      "n": 10,
+      "top": [
+        "C08",
+        "C05",
+        "C14",
+        "C15"
+      ],
+      "answer": "1天、3天",
+      "sources": [
+        "[C15]",
+        "[C08]"
+      ],
+      "ok": false,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"1天\",\n        \"source\": \"[C15]\"\n    },\n    {\n        \"value\": \"3天\",\n        \"source\": \"[C08]\"\n    }\n]\n}",
+      "inputTokens": 199,
+      "outputTokens": 50,
+      "timeMs": 1152
+    },
+    {
+      "n": 11,
+      "top": [
+        "C14",
+        "C02",
+        "C08",
+        "C05"
+      ],
+      "answer": "60天、30天",
+      "sources": [
+        "C14",
+        "C02"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"60天\",\n        \"source\": \"C14\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+      "inputTokens": 197,
+      "outputTokens": 52,
+      "timeMs": 1197
+    },
+    {
+      "n": 12,
+      "top": [
+        "C07",
+        "C02",
+        "C15",
+        "C05"
+      ],
+      "answer": "7天、14天",
+      "sources": [
+        "C07",
+        "C15"
+      ],
+      "ok": false,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    },\n    {\n        \"value\": \"14天\",\n        \"source\": \"C15\"\n    }\n]\n}",
+      "inputTokens": 205,
+      "outputTokens": 51,
+      "timeMs": 1051
+    }
+  ],
+  "9": [
+    {
+      "n": 1,
+      "top": [
+        "C13",
+        "C07",
+        "C02",
+        "C10",
+        "C15",
+        "C04",
+        "C01",
+        "C06",
+        "C05"
+      ],
+      "answer": "20GB、7天",
+      "sources": [
+        "C13",
+        "C07"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"20GB\",\n        \"source\": \"C13\"\n    },\n    {\n        \"value\": \"7天\",\n        \"source\": \"C07\"\n    }\n]\n}",
+      "inputTokens": 321,
+      "outputTokens": 51,
+      "timeMs": 1232
+    },
+    {
+      "n": 2,
+      "top": [
+        "C15",
+        "C07",
+        "C02",
+        "C04",
+        "C08",
+        "C13",
+        "C10",
+        "C05",
+        "C14"
+      ],
+      "answer": "2GB、1天",
+      "sources": [
+        "C04",
+        "C15"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"2GB\",\n        \"source\": \"C04\"\n    },\n    {\n        \"value\": \"1天\",\n        \"source\": \"C15\"\n    }\n]\n}",
+      "inputTokens": 309,
+      "outputTokens": 50,
+      "timeMs": 1202
+    },
+    {
+      "n": 3,
+      "top": [
+        "C02",
+        "C15",
+        "C10",
+        "C07",
+        "C13",
+        "C04",
+        "C14",
+        "C05",
+        "C08"
+      ],
+      "answer": "100GB、30天",
+      "sources": [
+        "C10",
+        "C02"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"100GB\",\n        \"source\": \"C10\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+      "inputTokens": 310,
+      "outputTokens": 53,
+      "timeMs": 1270
+    },
+    {
+      "n": 4,
+      "top": [
+        "C11",
+        "C01",
+        "C06",
+        "C08",
+        "C05",
+        "C14",
+        "C12",
+        "C15",
+        "C07"
+      ],
+      "answer": "7天、3天",
+      "sources": [
+        "C11",
+        "C08"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    },\n    {\n        \"value\": \"3天\",\n        \"source\": \"C08\"\n    }\n]\n}",
+      "inputTokens": 320,
+      "outputTokens": 50,
+      "timeMs": 1227
+    },
+    {
+      "n": 5,
+      "top": [
+        "C05",
+        "C01",
+        "C14",
+        "C08",
+        "C06",
+        "C11",
+        "C07",
+        "C02",
+        "C15"
+      ],
+      "answer": "30天、14天",
+      "sources": [
+        "C01",
+        "C05"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"30 天\",\n        \"source\": \"C01\"\n    },\n    {\n        \"value\": \"14 天\",\n        \"source\": \"C05\"\n    }\n]\n}",
+      "inputTokens": 321,
+      "outputTokens": 54,
+      "timeMs": 1291
+    },
+    {
+      "n": 6,
+      "top": [
+        "C06",
+        "C01",
+        "C11",
+        "C14",
+        "C08",
+        "C05",
+        "C02",
+        "C12",
+        "C15"
+      ],
+      "answer": "90天、60天",
+      "sources": [
+        "C06",
+        "C14"
+      ],
+      "ok": true,
+      "raw": "{\n  \"items\": [\n    {\n      \"value\": \"90天\",\n      \"source\": \"C06\"\n    },\n    {\n      \"value\": \"60天\",\n      \"source\": \"C14\"\n    }\n  ]\n}",
+      "inputTokens": 319,
+      "outputTokens": 54,
+      "timeMs": 1259
+    },
+    {
+      "n": 7,
+      "top": [
+        "C01",
+        "C13",
+        "C06",
+        "C11",
+        "C05",
+        "C10",
+        "C04",
+        "C14",
+        "C12"
+      ],
+      "answer": "20GB、30天",
+      "sources": [
+        "C13",
+        "C01"
+      ],
+      "ok": true,
+      "raw": "{\n  \"items\": [\n    { \"value\": \"20GB\", \"source\": \"C13\" },\n    { \"value\": \"30天\", \"source\": \"C01\" }\n  ]\n}",
+      "inputTokens": 311,
+      "outputTokens": 48,
+      "timeMs": 1164
+    },
+    {
+      "n": 8,
+      "top": [
+        "C06",
+        "C01",
+        "C11",
+        "C10",
+        "C14",
+        "C12",
+        "C02",
+        "C13",
+        "C04"
+      ],
+      "answer": "100GB、90天",
+      "sources": [
+        "C10",
+        "C06"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"100GB\",\n        \"source\": \"C10\"\n    },\n    {\n        \"value\": \"90天\",\n        \"source\": \"C06\"\n    }\n]\n}",
+      "inputTokens": 314,
+      "outputTokens": 53,
+      "timeMs": 1276
+    },
+    {
+      "n": 9,
+      "top": [
+        "C04",
+        "C11",
+        "C10",
+        "C01",
+        "C06",
+        "C13",
+        "C08",
+        "C12",
+        "C05"
+      ],
+      "answer": "7天、2GB",
+      "sources": [
+        "C11",
+        "C04"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"7天\",\n        \"source\": \"C11\"\n    },\n    {\n        \"value\": \"2GB\",\n        \"source\": \"C04\"\n    }\n]\n}",
+      "inputTokens": 306,
+      "outputTokens": 50,
+      "timeMs": 1196
+    },
+    {
+      "n": 10,
+      "top": [
+        "C08",
+        "C05",
+        "C14",
+        "C15",
+        "C07",
+        "C02",
+        "C11",
+        "C01",
+        "C06"
+      ],
+      "answer": "1天、3天",
+      "sources": [
+        "C15",
+        "C08"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"1天\",\n        \"source\": \"C15\"\n    },\n    {\n        \"value\": \"3天\",\n        \"source\": \"C08\"\n    }\n]\n}",
+      "inputTokens": 322,
+      "outputTokens": 50,
+      "timeMs": 1223
+    },
+    {
+      "n": 11,
+      "top": [
+        "C14",
+        "C02",
+        "C08",
+        "C05",
+        "C15",
+        "C07",
+        "C12",
+        "C06",
+        "C01"
+      ],
+      "answer": "60天、30天",
+      "sources": [
+        "C14",
+        "C02"
+      ],
+      "ok": true,
+      "raw": "{\n\"items\": [\n    {\n        \"value\": \"60天\",\n        \"source\": \"C14\"\n    },\n    {\n        \"value\": \"30天\",\n        \"source\": \"C02\"\n    }\n]\n}",
+      "inputTokens": 316,
+      "outputTokens": 52,
+      "timeMs": 1246
+    },
+    {
+      "n": 12,
+      "top": [
+        "C07",
+        "C02",
+        "C15",
+        "C05",
+        "C08",
+        "C14",
+        "C01",
+        "C12",
+        "C06"
+      ],
+      "answer": "7天、1天",
+      "sources": [
+        "C07",
+        "C15"
+      ],
+      "ok": false,
+      "raw": "{\n  \"items\": [\n    {\n      \"value\": \"7天\",\n      \"source\": \"C07\"\n    },\n    {\n      \"value\": \"1天\",\n      \"source\": \"C15\"\n    }\n  ]\n}",
+      "inputTokens": 317,
+      "outputTokens": 52,
+      "timeMs": 1255
+    }
+  ]
+}

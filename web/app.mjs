@@ -6,7 +6,11 @@ import { stage, compare, library, docView, rankings, report, codePage } from "./
 const app = document.querySelector("#app");
 const modal = document.querySelector("#modal");
 const toast = document.querySelector("#toast");
-const tabs = ["lab", "library", "report", "code"];
+const tabs = ["lab", "library", "report", "code", "multi"];
+const nav = document.querySelector("nav");
+const homeNav = nav.innerHTML;
+const footerLink = document.querySelector("footer a");
+let firstLoad, multiLoad, multi;
 let data,
   active,
   row,
@@ -148,7 +152,7 @@ async function ask() {
     request.error = e.message;
   }
   request.busy = false;
-  if (live === request) render();
+  if (live === request && active !== "multi") render();
 }
 
 function render() {
@@ -173,9 +177,43 @@ function render() {
       .querySelector(`[data-${key}="${CSS.escape(focused.dataset[key])}"]`)
       ?.focus({ preventScroll: true });
 }
-function route() {
+async function route() {
   const [view, query] = location.hash.slice(1).split("?");
   active = tabs.includes(view) ? view : "lab";
+  const target = location.hash;
+  if (modal.open) modal.close();
+  window.scrollTo(0, 0);
+  document.title = active === "multi" ? "Multi-Query RAG · RAG Lab" : "Naive RAG · RAG Lab";
+  nav.innerHTML = homeNav;
+  footerLink.href = "#code";
+  try {
+    // 两篇实验分别按需加载，直接打开第二篇时无需下载第一篇的向量。
+    if (active === "multi") {
+      if (!multi) {
+        app.innerHTML = '<p class="notice">正在核对多查询实验记录…</p>';
+        multiLoad ??= Promise.all([import("./multi.mjs"), fetchData("multi.json")]).then(
+          ([module, records]) => module.createMulti(records, { app, nav, modal, dialog, footerLink }),
+        );
+        multi = await multiLoad;
+      }
+      if (target === location.hash) multi.show(new URLSearchParams(query));
+      return;
+    }
+    if (!data) {
+      app.innerHTML = '<p class="notice">正在加载实验数据…</p>';
+      const names = ["corpus.json", "questions.json", "traces.jsonl", "controls.jsonl", "vectors.json"];
+      firstLoad ??= Promise.all(names.map(fetchData)).then((files) => parseData(...files));
+      data = await firstLoad;
+    }
+  } catch (e) {
+    if (view === "multi") multiLoad = null;
+    else firstLoad = null;
+    if (target === location.hash)
+      app.innerHTML = `<div class="panel sheet"><h2>实验数据加载失败</h2><p>${esc(e.message)}</p>
+        <p>请从 HTTP 服务打开网站并检查 web/data/ 目录。</p><a class="link" href="${repo}">查看启动指南 ↗</a></div>`;
+    return;
+  }
+  if (target !== location.hash) return;
   if (active === "lab" && query) {
     const args = new URLSearchParams(query);
     const n = Number(args.get("q")),
@@ -187,9 +225,7 @@ function route() {
       tab = "result";
     }
   }
-  if (modal.open) modal.close();
   render();
-  window.scrollTo(0, 0);
 }
 function sync() {
   if (active === "lab")
@@ -251,9 +287,17 @@ document.addEventListener("input", (e) => {
 });
 
 document.addEventListener("click", (e) => {
+  if (active === "multi" && multi?.handleClick(e)) return;
   const el = e.target.closest("button");
-  if (!el || el.disabled || !data) return;
+  if (!el || el.disabled) return;
   const x = el.dataset;
+  if (x.do === "copy") return copy(el.closest(".block").querySelector("code").textContent);
+  if (x.do === "share") {
+    sync();
+    return copy(location.href);
+  }
+  if (x.do === "close") return modal.close();
+  if (active === "multi" || !data) return;
   if (x.tab) {
     tab = x.tab;
     render();
@@ -287,13 +331,6 @@ document.addEventListener("click", (e) => {
     );
   }
   switch (x.do) {
-    case "copy":
-      return copy(el.closest(".block").querySelector("code").textContent);
-    case "share":
-      sync();
-      return copy(location.href);
-    case "close":
-      return modal.close();
     case "reset":
       tab = "result";
       if (live) live.question = data.questions[0][0];
@@ -329,12 +366,5 @@ document.addEventListener("click", (e) => {
   }
 });
 
-try {
-  const names = ["corpus.json", "questions.json", "traces.jsonl", "controls.jsonl", "vectors.json"];
-  data = parseData(...(await Promise.all(names.map(fetchData))));
-  route();
-  window.addEventListener("hashchange", route);
-} catch (e) {
-  app.innerHTML = `<div class="panel sheet"><h2>实验数据加载失败</h2><p>${esc(e.message)}</p>
-    <p>请从 HTTP 服务打开网站并检查 web/data/ 目录。</p><a class="link" href="${repo}">查看启动指南 ↗</a></div>`;
-}
+window.addEventListener("hashchange", route);
+route();

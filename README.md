@@ -1,10 +1,18 @@
 # RAG Lab · 蒸馏小余
 
-**实验 01　Naive RAG**
+在线版由 Cloudflare Workers 托管，无需登录。两期共用一份虚构网盘手册，浏览器可以回放实验、核对送给模型的资料。
+
+## 实验 02　Multi-Query RAG
+
+**[打开第 4 题，顺序拼接](https://rag-lab.jouryjc.cn/#multi?q=4&mode=concat)**　·　[改成轮流取](https://rag-lab.jouryjc.cn/#multi?q=4&mode=round)　·　[第 9 题，错引套餐](https://rag-lab.jouryjc.cn/#multi?q=9&mode=round)　·　[结果解读与复现](docs/multi-query.md)
+
+个人版回收站和备份各能存几天？三路检索都跑完了，备份条款 C08 也找到了，模型却说「资料不足」。从「顺序拼接」切到「轮流取」，看看 C08 什么时候才出现在模型的输入里。
+
+[24 道题的改写、排名与原始回答](web/data/multi.json) · [Python 源码](python/multi_query.py) · [原问直接送 4 条和 9 条的补充对照](docs/data/context-budget.json)
+
+## 实验 01　Naive RAG
 
 **[打开在线实验台](https://rag-lab.jouryjc.cn/)**　·　[对照组 B](https://rag-lab.jouryjc.cn/#lab?q=1&k=3&arm=B)　·　[补回版本名的 D 组](https://rag-lab.jouryjc.cn/#lab?q=1&k=3&arm=D)　·　[资料不足的教育版](https://rag-lab.jouryjc.cn/#lab?q=16&k=3&arm=D)
-
-在线版由 Cloudflare Workers 托管，无需登录。浏览器实时计算检索排名，回答来自已保存的模型实验。要用自己的问题现场推理，请参阅[本地模型指南](docs/local-model.md)。
 
 个人版的回收站保留 7 天，团队版保留 30 天。检索器把个人版的条款排在第一位，客服助手却选了第二条。点开「提示词」，看看模型能否从这三句话里认出哪个套餐属于谁。
 
@@ -20,10 +28,10 @@ cd rag-lab
 python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 ```
 
-在浏览器访问 [http://127.0.0.1:8080/](http://127.0.0.1:8080/)。页面会读取本地模块和数据文件，请通过 HTTP 打开。
+在浏览器打开 [Naive RAG](http://127.0.0.1:8080/) 或 [Multi-Query RAG](http://127.0.0.1:8080/#multi?q=4&mode=concat)。页面会读取本地模块和数据文件，请通过 HTTP 打开。
 
 - 想在自己仓库里修改，可以先 [Fork 仓库](https://github.com/Jouryjc/rag-lab/fork)，再把 clone 地址中的 Jouryjc 改成你的账号。
-- 想问自己的问题，按[本地模型指南](docs/local-model.md)启动 BGE + Ollama。网站右上角可以切换运行模式。
+- 想问自己的问题，按[本地模型指南](docs/local-model.md)启动 BGE + Ollama。在实验 01 右上角切换运行模式。实验 02 使用固定题库。
 - 想给同学分享网址，发布 `web/` 或构建静态 Docker 镜像，见[云部署说明](docs/deploy.md)。无需把推理服务开放给访客。
 
 ## 三分钟做完第一组对照
@@ -39,10 +47,13 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory web
 
 | 模式 | 向量与检索 | 生成 |
 | --- | --- | --- |
-| 实验回放 | 读取预先算好的 512 维 BGE 向量，浏览器对 15 段资料逐一计算余弦相似度、排序并拼接提示词 | 校验输入与记录一致后，展示本地 Qwen2.5 3B 当时的返回。没有新的推理调用 |
-| 本地推理 | 输入自定义问题，Python 现场编码并精确检索 | 请求本机 Ollama 生成真实回答。自定义题没有参考答案，需要自己看引用 |
+| 实验 02 回放 | 读取存档的改写与向量检索排名，按所选策略重新合并、去重、取前 3 条 | 核对条款及顺序后展示存档回答。要重跑改写和生成，见[实验 02 指南](docs/multi-query.md) |
+| 实验 01 回放 | 读取预先算好的 512 维 BGE 向量，浏览器对 15 段资料逐一计算余弦相似度、排序并拼接提示词 | 校验输入与记录一致后，展示本地 Qwen2.5 3B 当时的返回。没有新的推理调用 |
+| 实验 01 本地推理 | 输入自定义问题，Python 现场编码并精确检索 | 请求本机 Ollama 生成真实回答。自定义题没有参考答案，需要自己看引用 |
 
-语料为虚构网盘手册。18 道题里有 12 道版本题、3 道通用题和 3 道资料不足的题。每题切换 4 种版本处理方式和 2 种 Top K，共 144 次生成。另有 48 次控制实验，分别重放两组、替换所有标签和倒序输入。全量数据及原始输出在 [web/data](web/data/)。
+## 实验 01 的结果
+
+实验 01 的 18 道题里有 12 道版本题、3 道通用题和 3 道资料不足的题。每题切换 4 种版本处理方式和 2 种 Top K，共 144 次生成。另有 48 次控制实验，分别重放两组、替换所有标签和倒序输入。全量数据及原始输出在 [web/data](web/data/)。
 
 | 12 道版本题 | 首条命中 | 取 1 条答对 | 取 3 条答对 |
 | --- | ---: | ---: | ---: |
@@ -60,8 +71,8 @@ node --test tests/*.test.mjs
 python3 -m unittest discover -s tests -p 'test_python*.py'
 ```
 
-建议 Node.js 22 和 Python 3.11。第二条在没有 BGE 权重时跳过现场编码，其他测试只用标准库。设置 `BGE_MODEL_DIR` 后可核对所有归档题的真实检索。GitHub Actions 另行构建和检查静态容器，没有云发布步骤。
+建议 Node.js 22 和 Python 3.11。第二条在没有 BGE 权重时跳过现场编码，其他测试只用标准库。设置 `BGE_MODEL_DIR` 后可用 BGE 核对实验 01 的检索排名。实验 02 通过存档核对合并和评分。GitHub Actions 另行构建和检查静态容器，没有云发布步骤。
 
 ## 延伸阅读
 
-系列选题来自 [Sumanth 的架构图](https://x.com/Sumanth_077/status/2135374352040497157)。实验采用 [Gao 等人综述](https://arxiv.org/html/2312.10997v5#S2.SS1)中的单轮检索流程，模型用法见 [BGE 模型卡](https://huggingface.co/BAAI/bge-small-zh-v1.5)。本仓库独立编写模拟题和网站插图，未包含第三方模型权重。
+系列选题来自 [Sumanth 的架构图](https://x.com/Sumanth_077/status/2135374352040497157)。实验 01 采用 [Gao 等人综述](https://arxiv.org/html/2312.10997v5#S2.SS1)中的单轮检索流程，模型用法见 [BGE 模型卡](https://huggingface.co/BAAI/bge-small-zh-v1.5)。本仓库独立编写模拟题和网站插图，未包含第三方模型权重。
